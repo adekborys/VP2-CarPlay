@@ -1,0 +1,14 @@
+firmware/
+local/
+upstream/
+*.FRG
+*.frg
+*.zip
+*.bin
+*.exe
+*.dll
+*.key
+*.pem
+*.p12
+build/
+__pycache__/
