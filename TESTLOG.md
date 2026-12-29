@@ -1,4 +1,16 @@
 # Dziennik testów
+## 2026-12-29 — P02
+
+Baza `f3ff56c904d4cc92ec1f3e1db5cfe88321fc75f5`, kod z commitu P02. Windows x64, Python 3.12.10, csc 8.00.50727.9149, FPC 3.2.2, Unicorn 2.1.4. [Polecenia i wyniki](research/P02-results.md). Pliki lokalne w `local/p02/`. P01-H3–H5 nie powtarzano, nie zmieniano dekoderów BMW.
+
+| ID | Oczekiwanie | Wynik |
+|---|---|---|
+| P02-H1 | Kompilacja bez bibliotek desktopowych | PASS, EXE IL-only 24 576 B, 4 referencje CF 3.5.0.0, osobne kontrakty 4 608 B |
+| P02-H2 | Geometria, nawigacja, odczyt struktur, wzorzec | PASS, 6 rozmiarów, 8 stron, próg 90 s i przepełnienie zegara, dane syntetyczne CPU/RAM, piksele i ruch. Bez wykonania P/Invoke na CE |
+| P02-H3 | Natywny PE CE 6.0 i powrót ARM/Thumb | PASS, próbka 4 748 B, 14/14 prób w emulatorze ARM926. Po wykryciu importu kernel32 usunięto kod startowy RTL, poprawiono parametr linkera i obsługę pustego deskryptora importów |
+| P02-S1 | Porównanie z inwentarzem i odczyt dwóch FRG 13.00.80.01 | PASS, 15 nazw CoreDLL, 14 GUID H264 i 14 AVC1 w 4010107. Wynik statyczny |
+| P02-HW | Start, wyjście, dotyk, obraz, USB i audio na urządzeniu | BLOCKED, brak zatwierdzonej procedury i zgody. Nie uruchamiano na radiu |
+
 ## 2026-12-29 — P01
 
 Baza `c1c5813503ce0e306a3307f8f147a4e4cc8dfdbc`, narzędzia z commitu P01. Windows x64, PowerShell 5.1, Python 3.12.10, csc 8.00.50727.9149, Zig 0.13.0, FFmpeg 7.1. Pakiet 13.00.80.01 tylko dla H1/H2. [SHA źródeł, polecenia i wyniki w §1 i §7](research/P01-results.md). Inwentarz lokalny w `local/p01/inventory.json`, pozostałe wyniki z konsoli. Brak wcześniejszej bazy regresji i prób na radiu.

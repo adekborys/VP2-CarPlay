@@ -1,4 +1,8 @@
 # Otwarte problemy
+- P02. [Diagnostyka](docs/diagnostic.md) sprawdza widoczność wybranych modułów i eksportów. Ukryte moduły ROM mogą nie być widoczne. Nie potwierdzono wykonania P/Invoke, parametrów LCD, formatu bufora, dostarczenia HardBack ani powrotu do HMI. Limit bezczynności wymaga działającej pętli UI.
+- P02. Próbka GNU WinCE ARMv4T z interworking ma Machine 0x1C0, docelowe moduły zwykle 0x1C2. Brak potwierdzonego SDK ARMV4I i próby ładowania na CE. Nie przenosić DLL na radio. EXE nie zależy od tej próbki.
+- P02. Wzmianki o układzie v2 i I²C nie identyfikują rewizji ACP ani uprawnień. Ślady toru kamery i identyfikatory typów DirectShow nie potwierdzają dekodowania H.264. [Dowody](research/P02-results.md).
+- Publiczne repozytorium nie ma jeszcze licencji całości. Wybór warunków pozostaje po stronie właściciela.
 - AutoLauncher i pakiet UConnectApp są w 13.00.80.01. Aktywacja LIVE, zgoda systemu na start i zachowanie HMI w Jumperze wymagają potwierdzenia.
 - ARM926EJ-S, CE 6.0 i wskazania ARMV4I ustalono statycznie. Brakuje potwierdzonego natywnego SDK, pomiaru CPU/RAM oraz dostępu do mikrofonu i miksowania audio.
 - Sterowniki USBD/HCD są obecne. Nie potwierdzono klienta bulk, NCM, roli portu, zasilania adaptera i współpracy ze sterownikami iPoda.
