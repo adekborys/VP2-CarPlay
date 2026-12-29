@@ -3,9 +3,10 @@
 - [x] P01: [analiza źródeł, pakietu 13.00.80.01 i testy hosta](research/P01-results.md).
 - [x] P02 (host): [kompilacja CF, aplikacja diagnostyczna v0.1, kontrakty, analiza bibliotek i emulacja ARM926](research/P02-results.md).
 - [ ] P02 (natywne ABI): uzyskać potwierdzenie SDK CE 6.0 ARMV4I i akceptowanego formatu PE przed użyciem natywnych modułów na urządzeniu.
-- [ ] Przed P03: ustalić dozwolony jednorazowy start, niezależną procedurę odzyskiwania i zgodę właściciela. Do tego czasu pozostać na hoście.
-- [ ] P03: zatwierdzony test uruchomienia na postoju, ekran i dotyk.
-- [ ] P04: sprawdzić filtry AVC i zmierzyć dekodowanie, skalowanie oraz opóźnienie na VP2.
-- [ ] P05: zweryfikować na PC adapter odbiorczy, potem dostęp bulk na VP2. Wariant bezpośredni wymaga potwierdzenia USB i uwierzytelniania.
-- [ ] P06: sesja CarPlay, obraz, dotyk, audio, powrót do fabrycznego UI.
-- [ ] P07: regresje, bezpieczna instalacja i odinstalowanie.
+- [x] P02B: [AutoKit ARM, port Santa Fe i Grandeur, porównanie dekoderów, emulacja ARM926 i symulacja USB](research/P02B-results.md).
+- [ ] P03a: test konkretnego CPC200-CCPA na PC, deskryptory, prąd, Open i aktywna sesja iOS. Zachować możliwość użycia zatwierdzonego AutoKit.
+- [ ] P03b: równolegle ustalić udokumentowany dostęp USB bulk na VP2 bez zapisów, dostępność portu podczas startu z nośnika, zgodę właściciela, jednorazowy start, wyjście i odzyskiwanie. Brak dostępu bulk blokuje oba warianty adaptera na radiu.
+- [ ] P04: po spełnieniu warunków sprawdzić diagnostykę i odtwarzanie syntetyczne na postoju. Zmierzyć RAM, dekodowanie, renderowanie i opóźnienie dotyku. Wrócić do akceleracji w razie potrzeby.
+- [ ] P05: podłączyć zatwierdzoną warstwę USB, negocjację sesji, obsługę rozłączenia, audio i mikrofon. Zweryfikować prawdziwe CarPlay z wygaszonym iPhone'em.
+- [ ] P06: sprawdzić priorytet fabrycznego UI, kamery, rozmów i powrót po utracie zasilania adaptera. Bez trwałej instalacji.
+- [ ] Opcjonalnie: bezpośredni iPhone wyłącznie przy potwierdzonych uprawnieniach i uzasadnieniu technicznym.

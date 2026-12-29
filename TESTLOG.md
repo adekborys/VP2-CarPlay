@@ -1,4 +1,17 @@
 # Dziennik testów
+## 2026-12-29 — P02B
+
+Baza `7eb9e660f9e23368b2c3e075375bdcfb871e5771`, kod z commitu P02B. Windows x64, CPython 3.12.10, Zig 0.13.0, FFmpeg 7.1, devkitARM GCC 16.1.0, Unicorn 2.1.4. Wyłącznie inwentarz 13.00.80.01. [Reprodukcja, błędy i szczegółowe pomiary](research/P02B-results.md). Wyniki lokalne w `local/p02b/`.
+
+| ID | Oczekiwanie | Wynik |
+|---|---|---|
+| P02B-S1 | Sprawdzić format i zależności AutoKit bez wykonania | PASS analizy, 88 PE i dwa pliki bez prawidłowego PE32. Importy głównej aplikacji dopasowane. 20 modułów z brakami. UnRAR poradził sobie z filtrem nieobsługiwanym przez tar |
+| P02B-H1 | Zgodność wszystkich płaszczyzn z FFmpeg | PASS, Santa Fe 360/360 i CIC 360/360, w tym klatki zależne. Zmniejszono BATCH z 30 do 4 po przekroczeniu bufora |
+| P02B-H2 | Symulacja fragmentacji, błędów, dotyku, audio i USB | PASS, Open i trzy heartbeat w symulacji. PnP bez podłączonego adaptera |
+| P02B-H3 | Własność i wycofanie transferu w przykładzie LAN2100 | PASS 46/46 z adapterem wątków Windows po błędzie braku pthread.h. Bez testu prawdziwego sterownika |
+| P02B-E1 | PE CE, ARM926, kontrola obrazu i zamknięcia | PASS, 96 256 B, 21 dopasowanych importów, RGB565 0x43d31801, wyjście dotykiem, po utracie fokusu, Escape i po czasie. Symulowane API CE |
+| P02B-HW | Sesja telefonu z odbiornikiem na PC i VP2 | BLOCKED, brak sprzętu, potwierdzonego dostępu bulk i zaakceptowanego startu. Bez operacji na radiu |
+
 ## 2026-12-29 — P02
 
 Baza `f3ff56c904d4cc92ec1f3e1db5cfe88321fc75f5`, kod z commitu P02. Windows x64, Python 3.12.10, csc 8.00.50727.9149, FPC 3.2.2, Unicorn 2.1.4. [Polecenia i wyniki](research/P02-results.md). Pliki lokalne w `local/p02/`. P01-H3–H5 nie powtarzano, nie zmieniano dekoderów BMW.

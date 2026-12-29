@@ -21,4 +21,4 @@ Start with a small, reproducible observation. English is preferred for public is
 
 Firmware and extracted content, SDKs, manufacturer DLLs, third-party executables, DSP images, proprietary headers, keys, certificates, identities, pairing data, confidential specifications and unlicensed assets. Keep authorized inputs under the ignored `firmware/`, `local/` and `upstream/` directories. Never attach a private archive to reproduce a bug.
 
-No authentication bypasses, security policy changes, persistent installers, registry writes, bootloader changes or firmware modifications. Do not test on a vehicle without explicit owner authorization and a reviewed start, exit and recovery procedure. P02 is limited to the host.
+No authentication bypasses, security policy changes, persistent installers, registry writes, bootloader changes or firmware modifications. Do not test on a vehicle without explicit owner authorization and a reviewed start, exit and recovery procedure. See [P02B bench limits](docs/P02B-bench.md) and [component notices](NOTICE-P02B.md).

@@ -1,4 +1,7 @@
 # Dziennik prac
+## 2026-12-29 — P02B
+Priorytetem jest najszybsza droga do prawdziwego CarPlay. Wybrano CPC200-CCPA do próby na PC. AutoKit ARM z 2019 r. ma zgodne importy głównej aplikacji, lecz dostarczona konfiguracja USB wymaga rejestracji. Nie uruchamiano pakietu. Autorzy Santa Fe udostępnili protokół i dekoder, bez natywnego klienta Jungo. Wykorzystano ich przenośny kod C oraz wzorzec PE z Grandeur do kompilacji samodzielnego odtwarzacza syntetycznego. Dodano osobną próbę USB na PC. [Wyniki i polecenia](research/P02B-results.md) · [Pochodzenie](NOTICE-P02B.md).
+
 ## 2026-12-29 — P02
 Repozytorium jest publiczne. Przygotowano angielskie README, zasady współpracy, [opis architektury](docs/architecture.md) i [procedurę diagnostyczną](docs/diagnostic.md). Porównano HEAD i licencje Enhance, CIC i NBT. Brak wybranej licencji całego projektu. Kod P02 jest własny, zależności i pliki wynikowe zostają lokalnie.
 

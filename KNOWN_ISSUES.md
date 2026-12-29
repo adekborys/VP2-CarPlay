@@ -1,4 +1,7 @@
 # Otwarte problemy
+- P02B. AutoKit 2019 dla CE 6.0 ARMV4I pasuje do części interfejsów VP2. Nie potwierdzono trybu pracy bez rejestracji sterownika, zapisu rejestru i zależności dynamicznych. Nie uruchamiać go na radiu. Wersje 2021/2022 nie zostały zweryfikowane binarnie.
+- CPC200-CCPA to kandydat do testu PC. Brakuje fizycznego odbiornika, potwierdzonej rewizji, budżetu portu i dostępnego klienta WinCE bulk. Nie ustalono bezpiecznego współdzielenia gniazda z nośnikiem startowym.
+- VP2Replay.exe przetwarza tylko własny syntetyczny strumień. Brak rzeczywistego USB, wyjścia audio i mikrofonu. Przed obsługą danych zewnętrznych trzeba wydzielić dekodowanie poza pętlę UI, zweryfikować dane wejściowe, obsługę przerw i anulowanie. Emulacja nie dowodzi działania loadera, GDI ani osiągnięcia 30 fps na VP2.
 - P02. [Diagnostyka](docs/diagnostic.md) sprawdza widoczność wybranych modułów i eksportów. Ukryte moduły ROM mogą nie być widoczne. Nie potwierdzono wykonania P/Invoke, parametrów LCD, formatu bufora, dostarczenia HardBack ani powrotu do HMI. Limit bezczynności wymaga działającej pętli UI.
 - P02. Próbka GNU WinCE ARMv4T z interworking ma Machine 0x1C0, docelowe moduły zwykle 0x1C2. Brak potwierdzonego SDK ARMV4I i próby ładowania na CE. Nie przenosić DLL na radio. EXE nie zależy od tej próbki.
 - P02. Wzmianki o układzie v2 i I²C nie identyfikują rewizji ACP ani uprawnień. Ślady toru kamery i identyfikatory typów DirectShow nie potwierdzają dekodowania H.264. [Dowody](research/P02-results.md).
@@ -6,6 +9,6 @@
 - AutoLauncher i pakiet UConnectApp są w 13.00.80.01. Aktywacja LIVE, zgoda systemu na start i zachowanie HMI w Jumperze wymagają potwierdzenia.
 - ARM926EJ-S, CE 6.0 i wskazania ARMV4I ustalono statycznie. Brakuje potwierdzonego natywnego SDK, pomiaru CPU/RAM oraz dostępu do mikrofonu i miksowania audio.
 - Sterowniki USBD/HCD są obecne. Nie potwierdzono klienta bulk, NCM, roli portu, zasilania adaptera i współpracy ze sterownikami iPoda.
-- Brak udowodnionego dekodera H.264 dostępnego w WinCE i pomiaru wydajności. Wynik CIC dotyczy jednej klatki na PC. Parser pomija skompresowane sekcje XIP, nie rozwiązał symboli notify.dll.
+- Dekodery Santa Fe i CIC są zgodne z FFmpeg dla 360 klatek każdy na PC. Brak pomiarów sprzętowych i dowodu akceleracji AVC w VP2. Parser pomija skompresowane sekcje XIP, nie rozwiązał symboli notify.dll.
 - Dostępne źródła BMW mają zależności QNX i różne licencje. Obsługa iPoda nie dowodzi uprawnień CarPlay/MFi. CPC200-CCPA ma opis społecznościowy, brak testu konkretnej rewizji.
 - Brak testów sprzętowych i procedury bezpiecznego odzyskiwania.

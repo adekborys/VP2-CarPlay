@@ -4,6 +4,13 @@ upstream/
 *.FRG
 *.frg
 *.zip
+*.rar
+*.7z
+*.img
+*.reg
+*.wire
+*.h264
+*.yuv
 *.bin
 *.exe
 *.dll
