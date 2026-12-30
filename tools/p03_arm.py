@@ -55,6 +55,7 @@ def inputs():
         return "static const unsigned char "+name+"[] = {"+",".join(map(str, raw))+"};\n"
     (out/"payload.h").write_text(array("expected_sha", hashlib.sha256(fixture).digest())+
         array("ntb", packet(plist))+f"#define EXPECTED_PARAMS {8+len(sps)+len(pps)}\n", "ascii")
+    return avcc, fixture
 
 
 def stage():

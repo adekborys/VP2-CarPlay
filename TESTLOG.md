@@ -1,4 +1,10 @@
 # Dziennik testów
+## 2026-12-30 — P04
+
+- PASS, pomiar właściciela. Fizyczny iPhone na PC 05AC/12A8, aktywna 4, Audio + HID 2, brak mux + CDC-NCM. Na VP2 Bluetooth i zmiana utworów. NOT TESTED ON HARDWARE dla muzyki USB, trybu 4 i CarPlay.
+- PASS, Windows i symulacja. Parser, BOS, model zmiany trybu oraz 64/512 B. Lokalny czytnik 1 koncentrator, 0 Apple, 0 błędów. Pierwsze zliczanie NTB po zamknięciu TCP FAIL, po opróżnieniu kolejki PASS. Każdy wariant 600 + 6 obrazów, dotyk, komunikaty, wyciszenie, 303 nagłówki mikrofonu. Regresje CF, TLS, TCP i ARM P03 PASS.
+- PASS, ARM926. UsbInspect.dll bez importów, dwie relokacje, dwie bazy, ARM/Thumb i syntetyczny USBD. PARTIAL dla obiektu sesji ARM. BLOCKED dla RealVNC, autoryzacji i startu RAM. [Polecenia, koszty i zakres](research/P04-results.md).
+
 ## 2026-12-30 — P03B
 
 - Analiza statyczna. Potwierdzono wartość 2, ścieżkę wyboru, 42 wskaźniki USBD i trzy zgodne eksporty. Rozwiązano importy USBHID, IPDSvc, entIPodDRM oraz VP2NativeLab. [Polecenia i wyniki](research/P03B-results.md).

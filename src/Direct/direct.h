@@ -1,7 +1,14 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 #ifndef VP2_DIRECT_H
 #define VP2_DIRECT_H
+#ifdef VP2_SESSION
+#include <string.h>
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+#else
 #include "wince.h"
+#endif
 #include "h264sw.h"
 #define MAX_W 800
 #define MAX_H 480

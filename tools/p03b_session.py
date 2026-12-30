@@ -41,7 +41,7 @@ def build(name, parts, flags, sources):
         print(obj.name, obj.stat().st_size, "bytes, unresolved", *sorted(pending), flush=True)
 
 
-def main():
+def main(emit=build):
     for tree in nbt.PINS:
         nbt.verify(tree)
     os.environ["ZIG_GLOBAL_CACHE_DIR"] = str(nbt.ROOT/"local/zig-cache")
@@ -57,7 +57,7 @@ def main():
     units = """aes block_cipher ccm cipher cipher_wrap constant_time ctr_drbg entropy entropy_poll
                md platform platform_util sha256 ssl_ciphersuites ssl_client ssl_msg ssl_tls
                ssl_tls12_client ssl_tls12_server""".split()
-    build("p03b_tls", parts, ["-I"+str(tls/"include"), "-I"+str(tls/"configs"),
+    emit("p03b_tls", parts, ["-I"+str(tls/"include"), "-I"+str(tls/"configs"),
           '-DMBEDTLS_CONFIG_FILE="config-ccm-psk-tls1_2.h"', "-DMBEDTLS_PLATFORM_C", "-lbcrypt"],
           [tls/"library"/(u+".c") for u in units])
     parts = [util, part("ncm", "#define NTH16", "static unsigned char g_mac"),
@@ -68,7 +68,7 @@ def main():
              part("airplay", "struct request {", "static void plist_answer")]
     units = """init def inet_chksum ip mem memp netif pbuf stats tcp tcp_in tcp_out timeouts
                ipv6/ip6 ipv6/ip6_addr ipv6/nd6 ipv6/ethip6 ipv6/icmp6""".split()
-    build("p03b_tcp", parts, ["-I"+str(nbt.ROOT/"src/Direct"), "-I"+str(lw/"include"),
+    emit("p03b_tcp", parts, ["-I"+str(nbt.ROOT/"src/Direct"), "-I"+str(lw/"include"),
           "-DVP2_TCP_LAB"], [nbt.CP/"cp_bplist.c", lw/"netif/ethernet.c"] +
           [lw/"core"/(u+".c") for u in units])
 

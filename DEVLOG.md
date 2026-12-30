@@ -1,4 +1,7 @@
 # Dziennik prac
+## 2026-12-30 — P04
+Zapisano [pomiar telefonu i Bluetooth właściciela](docs/P04-USB.md). Rozdzielono Apple Ethernet od CDC-NCM. Odwzorowano negocjację bez wysyłania żądań i rozszerzono odczyt PC. Prześledzono buforowanie i anulowanie USBD oraz oczekiwanie launchera. Zbudowano minimalny klient odmawiający przejęcia urządzenia. Połączono [testy sesji](docs/P04-session.md) z drugim połączeniem TCP dla obrazu, HID i kolejkami audio. [Raport P04](research/P04-results.md). Bez instalacji i aktywnego testu telefonu.
+
 ## 2026-12-30 — P03B
 W default.hv znaleziono żądanie konfiguracji 2 dla VID Apple. Prześledzono wybór w Jacinto i USBD oraz sprawdzono tablicę funkcji USB. Rozszerzono diagnostykę o konflikty endpointów i alternatywne ustawienia. Połączono transport NBT z TLS oraz oddzielnie NCM z TCP i RTSP. Przygotowano prywatny pakiet z [kartą próby](docs/P03B-proba.md). [Raport P03B](research/P03B-results.md) opisuje ograniczenia BetterTools i materiałów FCC.
 

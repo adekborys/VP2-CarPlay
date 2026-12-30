@@ -1,5 +1,7 @@
 # Instrukcje dla agentów
-Cel P02C to natywny przewodowy Apple CarPlay z iPhone’a przez oryginalny port USB Continental Uconnect VP2 w Citroënie Jumperze 2017. Wyłącznie firmware 13.00.80.01, bez adaptera i dodatkowego sprzętu. Mirroring nie spełnia celu.
+Cel to natywny przewodowy Apple CarPlay z iPhone’a przez oryginalny port USB Continental Uconnect VP2 w Citroënie Jumperze 2017. Wyłącznie firmware 13.00.80.01, bez adaptera i dodatkowego sprzętu. Mirroring nie spełnia celu.
+
+Po P04 przeczytaj też [aktualny raport](research/P04-results.md) i [pomiar właściciela](docs/P04-USB.md). Odróżniaj konfigurację 4 od trybu 4. FF/FD/01 nie wystarcza do rozpoznania CDC-NCM. Model negocjacji, symulacja zgody i UsbInspect.dll pozostają wyłącznie w laboratorium. Nie łącz ich z czytnikiem PC ani fizycznym USB. Najpierw potwierdź uprawniony dostęp do EP0, wybór konfiguracji po ponownej enumeracji i obsługę przez OEM.
 
 1. Rozwój Carlinkit, AutoKit i komunikacji z adapterem jest wstrzymany. Zachowaj [wyniki P02B](research/P02B-results.md), kod i notices. Powrót do adaptera wyłącznie po udokumentowaniu technicznej niemożliwości rozwiązania bezpośredniego. Brak SDK lub pomiarów tego nie rozstrzyga.
 2. Zacznij od [P02C](research/P02C-results.md). Wykorzystuj [NBT](https://github.com/valinet/nbt-aacp/blob/main/docs/CARPLAY.md) do USB Host, usbmux, lockdown, iAP2, CDC-NCM i AirPlay. Porównuj [xcertplay](https://github.com/shilapi/xcertplay) i [CIC](https://github.com/wdijahah/bmw-cic-mmi). Najpierw potwierdź dostęp do interfejsów iPhone’a i autoryzowanego fabrycznego układu Apple. [CEUSBKWrapper](https://github.com/RealVNC/CEUSBKWrapper) rozwijaj poza radiem. Nie przejmuj zajętych interfejsów ani nie zatrzymuj usług OEM.

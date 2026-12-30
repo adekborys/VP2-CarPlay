@@ -40,19 +40,21 @@ static struct stream ends[2];
 static unsigned char fifo[65536];
 static unsigned used, reads, writes, pending;
 static const char service[] = "com.apple.carkit.service";
+static int deny;
 
 /* Respond only once the server has decrypted the client's StartService. */
 static void reply(void) {
     unsigned char request[1025], response[128];
-    const char xml[] = "<dict><key>Port</key><integer>4321</integer></dict>";
+    const char *xml = deny ? "<dict><key>Error</key><string>UserDeniedPairing</string></dict>" :
+                             "<dict><key>Port</key><integer>4321</integer></dict>";
     pending = 0;
     int n = mbedtls_ssl_read(&ends[1].ssl, request, sizeof request-1);
     assert(n > 4 && get32(request) == (unsigned)n-4);
     request[n] = 0;
     assert(strstr((char *)request+4, "StartService") && strstr((char *)request+4, service));
-    put32(response, sizeof xml-1);
-    memcpy(response+4, xml, sizeof xml-1);
-    assert(!stream_write(&ends[1], response, sizeof xml+3));
+    put32(response, strlen(xml));
+    memcpy(response+4, xml, strlen(xml));
+    assert(!stream_write(&ends[1], response, strlen(xml)+4));
 }
 
 static int usb_xfer(struct usb_pipe *p, void *data, unsigned n, unsigned ms, unsigned *actual) {
@@ -124,13 +126,15 @@ static void connect_pair(mbedtls_ctr_drbg_context *rng, unsigned port) {
 static int send_link(void *ctx, const unsigned char *p, unsigned n) {
     return stream_write(ctx, p, n);
 }
-int main(void) {
+void lab_tls(unsigned packet, int refused, void (*after_syn)(void)) {
     mbedtls_entropy_context entropy;
     mbedtls_ctr_drbg_context rng;
     mbedtls_entropy_init(&entropy);
     mbedtls_ctr_drbg_init(&rng);
     assert(!mbedtls_ctr_drbg_seed(&rng, mbedtls_entropy_func, &entropy, NULL, 0));
-    for (unsigned packet=64; packet<=512; packet*=8) {
+    deny = refused;
+    assert(!used && !pending);
+    do {
         removed = reads = writes = 0;
         bus.mux_in.packet = bus.mux_out.packet = packet;
         memset(&g_mux, 0, sizeof g_mux);
@@ -139,7 +143,14 @@ int main(void) {
         pending = 1;
         assert(!lockdown_request(ends, "<key>Request</key><string>StartService</string>"
                                       "<key>Service</key><string>com.apple.carkit.service</string>"));
-        char port[16];
+        char port[32];
+        if (deny) {
+            assert(!pending && lockdown_error(port,sizeof port) && !strcmp(port,"UserDeniedPairing"));
+            drain();
+            stream_free(ends);
+            stream_free(ends+1);
+            break;
+        }
         assert(!pending && !lockdown_error(port, sizeof port) &&
                plist_value(g_answer, "Port", port, sizeof port) && !strcmp(port,"4321"));
         drain();
@@ -153,6 +164,7 @@ int main(void) {
         assert(get16(syn)==0xff5a && get16(syn+2)==29 && syn[4]==0x80 &&
                !csum(syn,9) && !csum(syn+9,20) && !get16(syn+13));
         drain();
+        if (after_syn) after_syn();
         last_error = 0;
         removed = 1;
         assert(stream_read_some(ends, syn, sizeof syn, 100) < 0);
@@ -161,8 +173,14 @@ int main(void) {
         stream_free(ends+1);
         printf("PASS USB %u: TLS 1.2 x2, lockdown, wired iAP2 SYN, unplug (%u writes, %u reads)\n",
                packet, writes, reads);
-    }
+    } while (0);
     mbedtls_ctr_drbg_free(&rng);
     mbedtls_entropy_free(&entropy);
+}
+#ifndef VP2_SESSION
+int main(void) {
+    lab_tls(64,0,NULL);
+    lab_tls(512,0,NULL);
     return 0;
 }
+#endif

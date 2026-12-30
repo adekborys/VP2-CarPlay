@@ -24,6 +24,20 @@ namespace VP2
         // an inactive data alternate with a pair of bulk endpoints.
         internal static string[] Analyze(byte[] device, byte active, byte[][] configs)
         {
+            return Analyze(device, active, configs, null);
+        }
+
+        // Optional typed results for offline planning. Never infer a selected alternate.
+        internal sealed class Link
+        {
+            internal int Value, Mux, Control, Data, Alt, MuxPacket, DataPacket;
+            internal int MuxIn, MuxOut, DataIn, DataOut;
+            internal bool SawNcm, SawMux;
+        }
+
+        internal static string[] Analyze(byte[] device, byte active, byte[][] configs, Link best)
+        {
+            if (best != null) { best.Value = 0; best.SawNcm = best.SawMux = false; }
             Require(device.Length == 18 && device[0] == 18 && device[1] == 1 &&
                 BitConverter.ToUInt16(device, 8) == 0x05ac && configs.Length > 0 &&
                 configs.Length <= 16 && device[17] == configs.Length);
@@ -44,6 +58,8 @@ namespace VP2
                 bool[] seen = new bool[65536];
                 int[] pairs = new int[256];
                 int[] alts = new int[256];
+                int[] packet = new int[256];
+                int[] input = new int[256], output = new int[256];
                 int[] owner = new int[256];
                 int p = 9, rows = 0;
                 while (p < b.Length)
@@ -63,12 +79,12 @@ namespace VP2
                         count++;
                         audio |= cls == 1;
                         hid |= cls == 3;
-                        if (ncm) { Require(ctrl < 0); ctrl = id; }
+                        if (ncm) { Require(ctrl < 0); ctrl = id; if (best != null) best.SawNcm = true; }
                         if (cls == 255 && b[p+6] == 254 && b[p+7] == 2)
                         { Require(mux < 0); mux = id; }
                     }
                     p += 9;
-                    int rx = 0, tx = 0;
+                    int rx = 0, tx = 0, outSize = 0, inSize = 0, epIn = 0, epOut = 0;
                     bool[] endpoints = new bool[256];
                     while (p < b.Length)
                     {
@@ -86,7 +102,8 @@ namespace VP2
                             if ((b[p+3] & 3) == 2)
                             {
                                 Require(BitConverter.ToUInt16(b, p+4) != 0);
-                                if (b[p+2] >= 128) rx++; else tx++;
+                                if (address >= 128) { rx++; epIn = address; inSize = BitConverter.ToUInt16(b,p+4); }
+                                else { tx++; epOut = address; outSize = BitConverter.ToUInt16(b,p+4); }
                             }
                         }
                         if (ncm && type == 36 && b[p] >= 3 && b[p+2] == 6)
@@ -98,9 +115,14 @@ namespace VP2
                     }
                     Require(ep == 0);
                     if (rx == 1 && tx == 1 && (cls == 10 || (id == mux && alt == 0)))
-                    { pairs[id]++; alts[id] = alt; }
+                    {
+                        pairs[id]++; alts[id] = alt;
+                        input[id] = epIn; output[id] = epOut;
+                        packet[id] = inSize == outSize ? outSize : 0;
+                    }
                 }
                 Require(count == b[4]);
+                if (best != null && mux >= 0 && pairs[mux] == 1 && packet[mux] != 0) best.SawMux = true;
                 if (audio && hid && oem == "-") oem = b[5].ToString();
                 bool link = mux >= 0 && ctrl >= 0 && slave == ctrl + 1 && slave != mux &&
                     data[slave] && pairs[mux] == 1 && alts[mux] == 0 && pairs[slave] == 1;
@@ -109,6 +131,14 @@ namespace VP2
                 if (b[5] == active && link) activeLink = "alt " + alts[slave];
                 if (link)
                 {
+                    if (best != null && b[5] > best.Value)
+                    {
+                        best.Value = b[5]; best.Mux = mux; best.Control = ctrl;
+                        best.Data = slave; best.Alt = alts[slave];
+                        best.MuxPacket = packet[mux]; best.DataPacket = packet[slave];
+                        best.MuxIn = input[mux]; best.MuxOut = output[mux];
+                        best.DataIn = input[slave]; best.DataOut = output[slave];
+                    }
                     ids = candidate == "-" ? mux + "/" + ctrl + "/" + slave + " alt " + alts[slave] : "?";
                     candidate = candidate == "-" ? b[5].ToString() : "multiple";
                 }

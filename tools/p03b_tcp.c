@@ -21,6 +21,7 @@ static void say(const char *fmt, ...) { (void)fmt; }
 #include "p03b_tcp.inc"
 
 static unsigned char input[2048], answer[512];
+static unsigned stream_type, fps;
 static unsigned received, answered, partial;
 static struct tcp_pcb *server;
 static err_t output(struct netif *net, struct pbuf *p, const ip6_addr_t *dest) {
@@ -68,6 +69,8 @@ static err_t receive(void *arg, struct tcp_pcb *pcb, struct pbuf *p, err_t err) 
     assert(len == (int)received && !strcmp(q.method,"SETUP") && q.cseq==7 && q.has_cseq);
     struct bp *dict=bp_decode(q.body,q.body_n);
     assert(dict && bp_num_or(dict,"width",0)==800 && bp_num_or(dict,"height",0)==480);
+    stream_type = bp_num_or(dict,"type",0);
+    fps = bp_num_or(dict,"maxFPS",0);
     bp_free(dict);
     struct response a={ .status=200 };
     unsigned size=0;
@@ -83,9 +86,12 @@ static err_t accept_peer(void *arg, struct tcp_pcb *pcb, err_t err) {
     tcp_recv(pcb,receive);
     return ERR_OK;
 }
-int main(void) {
-    g_packet=512;
-    lwip_init();
+static void network(unsigned packet, void (*media)(const ip_addr_t *)) {
+    g_packet=packet;
+    g_seq=g_frames_in=g_tx_head=g_tx_count=g_rxn=0;
+    received=answered=partial=stream_type=fps=0;
+    memset(answer,0,sizeof answer);
+    memset(&g_netif,0,sizeof g_netif);
     assert(netif_add_noaddr(&g_netif,NULL,start,ethernet_input));
     netif_set_default(&g_netif);
     ip_addr_t ip[2];
@@ -109,6 +115,8 @@ int main(void) {
     struct bp *dict=bp_dict();
     bp_set(dict,"width",bp_int(800));
     bp_set(dict,"height",bp_int(480));
+    bp_set(dict,"type",bp_int(110));
+    bp_set(dict,"maxFPS",bp_int(30));
     unsigned size;
     unsigned char *plist=bp_encode(dict,&size);
     bp_free(dict);
@@ -122,11 +130,21 @@ int main(void) {
     free(plist);
     pump();
     assert(answered && !strcmp((char *)answer,"RTSP/1.0 200 OK\r\nCSeq: 7\r\nContent-Length: 0\r\n\r\n"));
+    assert(stream_type==110 && fps==30);
+    if (media) media(ip);
     assert(g_frames_in==g_seq && g_seq>=6);
     printf("PASS lwIP IPv6 TCP, %u NTB16 frames, split RTSP SETUP, bplist and CSeq reply\n",g_seq);
     tcp_abort(client);
     tcp_abort(server);
+    server=NULL;
+    g_tx_count=0; /* Discard RSTs on the removed memory link. */
     assert(tcp_close(listener)==ERR_OK);
     netif_remove(&g_netif);
+}
+#ifndef VP2_SESSION
+int main(void) {
+    lwip_init();
+    network(512,NULL);
     return 0;
 }
+#endif
