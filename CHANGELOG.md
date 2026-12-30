@@ -1,5 +1,6 @@
 # Changelog
 ## Unreleased
+- P05A, 2026-12-30. Recorded the owner's detailed USB baseline and added an interactive, single-request Windows WinUSB probe based on NBT. [Owner procedure and limits](research/P05A-results.md). Compiled only, no live negotiation.
 - P04, 2026-12-30. Recorded the owner's iPhone and Bluetooth observations, expanded the Windows descriptor reader and simulated USB mode 4. Built and emulated a non-claiming USB callback DLL. Joined the host transport checks with TCP video, HID, PCM and reconnect fixtures. [Results and remaining hardware gates](research/P04-results.md).
 - P03B, 2026-12-30. Traced factory selection of configuration value 2, checked USBD slots and PE imports, added offline TLS and IPv6 TCP transport checks, enabled assertions in Zig builds and packaged separate PC and passive diagnostics privately. [Results](research/P03B-results.md).
 - P03, 2026-12-30. Traced factory Audio/HID selection and Apple version checks. Added separate CF service and lab probes, desktop USB inspection, CE layout checks and a mixed ARM/Thumb offline NBT, lwIP and Hyundai build. [Results and hardware hold](research/P03-results.md).

@@ -14,9 +14,9 @@ Program korzysta z [odczytu deskryptorów koncentratora Windows](https://learn.m
 
 Oczekiwane zakończenie to `Apple devices parsed 1, incomplete hubs 0`. Przy braku telefonu, wielu urządzeniach, błędzie albo nieoczekiwanym pytaniu przerwij. Przekaż prywatnie tylko tabelę konfiguracji, endpointów, deskryptory klasowe i status BOS. Nie publikuj surowego zrzutu. Odczyt nie włączy trybu 4. Osobnym bezpiecznym punktem odniesienia jest zachowanie zwykłego fabrycznego iPoda po podłączeniu i odłączeniu na postoju, bez nośnika startowego i aplikacji projektu.
 
-## Oddzielna przyszła próba aktywna · BLOCKED
+## Oddzielna próba aktywna · aktualizacja P05A
 
-Tylko po potwierdzeniu modelu i iOS, odrębnej zgodzie właściciela i zweryfikowaniu metody przywrócenia połączenia. Potrzebny izolowany PC z legalnym dostępem do EP0, bez zajętych interfejsów lub konkurencyjnego przełączania trybu, bez synchronizacji lub trwających transferów. Jeśli wymagałoby to wymiany sterownika, zatrzymania usługi albo zmiany zaufania, przerwij. Nie ma w projekcie narzędzia wysyłającego to żądanie do sprzętu.
+Właściciel uzupełnił [pomiar](P04-USB.md). Obowiązuje [procedura P05A z osobnym narzędziem WinUSB](../research/P05A-results.md). Wymaga niezajętego interfejsu i osobnego potwierdzenia właściciela. Dostęp do EP0 na podłączonym telefonie pozostaje niezweryfikowany.
 
 1. Zachowaj prywatny odczyt bazowy. Upewnij się, że poprzednie uchwyty są zamknięte i telefon można bezpiecznie odłączyć.
 2. Zatwierdzone narzędzie laboratoryjne mogłoby jednorazowo zażądać trybu 4 według [planu](P04-USB.md). Oczekuj zaniku i powrotu urządzenia. Ryzyko obejmuje przerwanie transmisji, utratę sieci, brak powrotu i zawieszenie telefonu. Nie ponawiaj żądania ani nie próbuj innych trybów.

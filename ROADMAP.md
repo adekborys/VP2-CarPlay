@@ -18,9 +18,15 @@ Celem jest przewodowy CarPlay przez fabryczne USB VP2 z 13.00.80.01, bez dodatko
 - [ ] P03B, sprzęt. Uzyskać oznaczenie płyty i potwierdzenie układu Apple od OEM, wersję protokołu oraz uprawnienia i zasady współdzielenia z IPDSvc. Przestrzegać [warunków próby](docs/P03B-proba.md).
 - [x] P04, pomiar właściciela. Konfiguracja 2 zawiera Audio + HID. W dostępnych czterech konfiguracjach brak wspólnego mux i CDC-NCM. Bluetooth i zmiana utworów działają.
 - [x] P04, [część offline](research/P04-results.md). Model trybu 4 i NTB16, minimalna DLL w ARM926, test TLS, mux, SYN, TCP, RTSP, obrazu, HID, miksowania i ponownego połączenia.
-- [ ] P04, priorytet. [Uzupełnić endpointy i wersję iOS](docs/P04-owner.md). Potwierdzić z OEM dostęp do EP0 i wybór konfiguracji po ponownej enumeracji mimo reguły 2. Ustalić właścicieli interfejsów i niezależne odzyskiwanie. Próbę aktywną rozważać wyłącznie osobno po zgodzie.
+- [x] P04, uzupełnienie. [Właściciel podał model, iOS, BOS i endpointy](docs/P04-USB.md).
 - [ ] P04, integracja. Zweryfikować klienta i anulowanie transferów w izolowanym CE6. Uzyskać uprawniony broker Apple, zaufanie iOS bez trwałego zapisu na radiu, pełny iAP2 i AirPlay, szyfrowane kanały, audio rozmów i synchronizację.
-- [ ] P05. Udokumentować i przećwiczyć odzyskiwanie, wyjście i start jednorazowy bez zmian trwałych. Po zgodzie właściciela sprawdzić na postoju HMI, kamerę, pamięć, opóźnienia i dekodowanie.
+
+## P05 · fabryczne USB na 13.00.80.01
+
+- [x] P05A. [Ocena Windows i narzędzie właściciela](research/P05A-results.md). Historyczny WinUSB na MI_01. Aktywna próba wyłącznie decyzją właściciela, wynik nieznany.
+- [ ] P05B. Ocenić wynik właściciela, nowe konfiguracje, Union, pary bulk i powrót do stanu bazowego. Przy blokadzie Windows ocenić izolowany Linux Live. Dla VP2 potwierdzić z OEM dostęp do EP0, właścicieli interfejsów i wybór po ponownej enumeracji mimo reguły 2.
+- [ ] P05C. Potwierdzić u OEM wersję i dozwolone funkcje fabrycznego układu Apple, współdzielenie z IPDSvc i uprawnienia dla iAP2 i AirPlay. Udokumentować decyzję o możliwości integracji bez ingerencji w usługi.
+- [ ] P05D. Udokumentować i przećwiczyć na izolowanym stanowisku odzyskiwanie, wyjście, zwolnienie portu i jednorazowy start z RAM. Dopiero po zgodzie właściciela i potwierdzeniu odzyskiwania sprawdzić na postoju HMI, kamerę, pamięć, opóźnienia i dekodowanie.
 - [ ] P06. Zweryfikować przewodowy CarPlay z zablokowanym iPhone’em, Mapami lub Waze, dotykiem, komunikatami nawigacji, rozmowami i mikrofonem. Sprawdzić odłączenie kabla oraz powrót do OEM.
 
 ## Rezerwa wstrzymana

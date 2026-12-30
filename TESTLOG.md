@@ -1,4 +1,10 @@
 # Dziennik testów
+## 2026-12-30 — P05A
+
+- Pomiar właściciela przed negocjacją, Windows PC. iPhone 15 Pro Max, iOS 27.2.1. [Cztery konfiguracje, aktywna 4, brak CDC-NCM, zero błędów diagnostyki](docs/P04-USB.md).
+- Inwentaryzacja lokalna, Windows 10.0.19045. CIM początkowo odmówił dostępu w piaskownicy. Po zgodzie odczytano 0 podłączonych urządzeń Apple. Historia MI_01 wskazuje WinUSB. Kompilacja Add-Type w PowerShell 5.1 powiodła się. [Baza, polecenia i ograniczenia](research/P05A-results.md).
+- NOT TESTED ON HARDWARE. Nie uruchamiano skryptu, transferu EP0, ponownej enumeracji ani odzyskiwania. Bez powtórki offline, emulacji i uruchamiania na VP2 13.00.80.01.
+
 ## 2026-12-30 — P04
 
 - PASS, pomiar właściciela. Fizyczny iPhone na PC 05AC/12A8, aktywna 4, Audio + HID 2, brak mux + CDC-NCM. Na VP2 Bluetooth i zmiana utworów. NOT TESTED ON HARDWARE dla muzyki USB, trybu 4 i CarPlay.

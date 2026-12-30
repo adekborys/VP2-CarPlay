@@ -1,4 +1,7 @@
 # Dziennik prac
+## 2026-12-30 — P05A
+Uzupełniono [pomiary właściciela](docs/P04-USB.md). Powiązanie WinUSB na MI_01 umożliwia warunkową próbę. Przygotowano [instrukcję i narzędzie Windows](research/P05A-results.md) z jednorazowym żądaniem NBT i ponownym odczytem na tym samym porcie. Bez uruchamiania próby.
+
 ## 2026-12-30 — P04
 Zapisano [pomiar telefonu i Bluetooth właściciela](docs/P04-USB.md). Rozdzielono Apple Ethernet od CDC-NCM. Odwzorowano negocjację bez wysyłania żądań i rozszerzono odczyt PC. Prześledzono buforowanie i anulowanie USBD oraz oczekiwanie launchera. Zbudowano minimalny klient odmawiający przejęcia urządzenia. Połączono [testy sesji](docs/P04-session.md) z drugim połączeniem TCP dla obrazu, HID i kolejkami audio. [Raport P04](research/P04-results.md). Bez instalacji i aktywnego testu telefonu.
 

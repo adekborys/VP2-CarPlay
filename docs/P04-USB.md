@@ -2,7 +2,7 @@
 
 ## Pomiar właściciela · PASS
 
-Windows, fizyczny telefon, `.\local\p03\AppleHubPC.exe --apple-pc`. VID **05AC**, PID **12A8**, konfiguracja aktywna **4**, pierwsza Audio + HID **2**, wspólna usbmux + standardowe CDC-NCM **brak**. Jeden koncentrator, jedno urządzenie Apple odczytane, zero niekompletnych koncentratorów. Program wyliczył dla VP2 wartość **2**. Model telefonu, wersja iOS, adresy endpointów, rozmiary pakietów i bieżące ustawienia alternatywne nie zostały podane.
+Windows, fizyczny telefon, `.\local\p03\AppleHubPC.exe --apple-pc`. VID **05AC**, PID **12A8**, konfiguracja aktywna **4**, pierwsza Audio + HID **2**, wspólna usbmux + standardowe CDC-NCM **brak**. Jeden koncentrator, jedno urządzenie Apple odczytane, zero niekompletnych koncentratorów. Program wyliczył dla VP2 wartość **2**. Szczegóły uzupełnił właściciel w P05A.
 
 | Konfiguracja | Liczba interfejsów | Interfejs | Alt | Klasa/podklasa/protokół (hex) | Endpointy |
 |---|---:|---:|---:|---|---:|
@@ -20,6 +20,21 @@ Windows, fizyczny telefon, `.\local\p03\AppleHubPC.exe --apple-pc`. VID **05AC**
 | 4 | 3 | 2 | 2 | FF/FD/01 | 2 |
 
 **Fizyczny VP2, relacja właściciela · PASS** dla odtwarzania muzyki z iPhone’a przez Bluetooth i zmiany utworów z radia. **NOT TESTED ON HARDWARE** dla muzyki przez USB, wyboru konfiguracji na radiu i CarPlay. Bluetooth nie rozstrzyga tych trzech kwestii.
+
+## P05A · szczegółowy pomiar właściciela przed negocjacją
+
+iPhone 15 Pro Max, USB-C, iOS **27.2.1** według właściciela. Windows PC, **05AC:12A8**, bcdUSB `0210`, bcdDevice `1602`, EP0 maxPacket 64 B. BOS 70 B, typ hex i długość w bajtach `02/7`, `05/28`, `03/10`, `0A/20`. Cztery konfiguracje, aktywna **4**, bez błędów diagnostyki. Numery EP w hex, kierunki względem hosta. Ostatnia kolumna podaje surowe bInterval.
+
+| Konfiguracja | Funkcja | Endpointy | Typ | maxPacket | bInterval |
+|---|---|---|---|---:|---:|
+| 1 | PTP | OUT 02, IN 81 | bulk | 512 B | 0 |
+| 1 | PTP | IN 83 | interrupt | 64 B | 10 |
+| 2 | AudioStreaming alt 1 | IN 81 | isochronous | 192 B | 4 |
+| 2 | HID | IN 83 | interrupt | 64 B | 1 |
+| 3, 4 | usbmux FF/FE/02 | OUT 04, IN 85 | bulk | 512 B | 0 |
+| 4 | Apple Ethernet FF/FD/01, alt 1 i 2 | OUT 05, IN 86 | bulk | 512 B | 0 |
+
+PTP występuje też w konfiguracjach 3 i 4. Właściciel podał szczegóły EP PTP dla 1 oraz bInterval 0 dla wszystkich transferów bulk. Nie przypisujemy pozostałym PTP adresów przez analogię. Znamy dostępne alt, bieżący wybór pozostaje nieznany. Brak standardowego CDC-NCM w tym stanie. [Próba trybu 4 na PC](../research/P05A-results.md) pozostaje niewykonana.
 
 ## Interpretacja źródeł · PARTIAL
 

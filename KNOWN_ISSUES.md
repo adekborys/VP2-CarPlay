@@ -1,4 +1,5 @@
 # Otwarte problemy
+- P05A. [WinUSB na MI_01](research/P05A-results.md) jest wpisem historycznym. Nie potwierdzono dostępu wyłącznego, zgody filtrów na EP0, dodatkowej konfiguracji CDC-NCM ani powrotu na iOS 27.2.1. Przeoczony zanik przy powtórnym adresie USB daje wynik nierozstrzygnięty. Nie ponawiać próby.
 - P04. [Pomiar właściciela](docs/P04-USB.md) rozstrzyga zawartość konfiguracji 2 telefonu na PC. Na VP2 nie znamy aktywnej konfiguracji, alt ani właścicieli. Po trybie 4 fabryczny selektor może ponownie wybrać 2. Brak dostępu OEM do transakcji EP0 i ponownego wyboru.
 - P04. [UsbInspect.dll](research/P04-results.md#minimal-dll-and-toolchain) odmawia przejęcia, wymaga widocznego mux i nie obsługuje transferów. Brak weryfikacji przez loader CE, potwierdzenia ABI i bezpiecznego opróżniania transferów na sprzęcie. Nie uruchamiać na radiu.
 - P04. [Test sesji](docs/P04-session.md) używa symulowanej zgody i jawnego obrazu testowego. Brak rzeczywistego zaufania, uprawnionego brokera Apple, pełnego iAP2, AirPlay, dźwięku rozmów, mikrofonu i zegara A/V. Brak potwierdzonej ścieżki startu z RAM oraz odzyskiwania niezależnego od USB.
