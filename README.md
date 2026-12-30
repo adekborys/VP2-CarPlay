@@ -4,19 +4,19 @@ An independent investigation into running Apple CarPlay on the Continental Uconn
 
 **P02C · Native wired CarPlay through the original USB port.** The target uses the existing VP2 hardware and an iPhone cable. Carlinkit and AutoKit development is paused. Preserve [P02B](research/P02B-results.md) as a contingency only if direct operation proves technically impossible.
 
-**Offline prototype only.** No iPhone session, driver installation or vehicle launch has been demonstrated. Keep project files off vehicle USB drives. [P02C evidence, source revisions, build commands and hardware limits](research/P02C-results.md).
+**Offline prototype only.** No iPhone session, driver installation or vehicle launch has been demonstrated. Keep project files off vehicle USB drives. [P03B evidence, build commands and limits](research/P03B-results.md) · [Polish diagnostic and recovery checklist](docs/P03B-proba.md).
 
 | Area | Current evidence |
 |---|---|
-| Factory USB | Apple audio, HID and storage bindings. No confirmed access to both usbmux and CDC-NCM. The RealVNC source profile is limited to descriptors. Building its DLLs requires the CE 6 ARMV4I Platform Builder environment. |
+| Factory USB | The stock Apple key requests configuration value 2. Actual iPhone descriptors and ownership remain unknown. RealVNC DLLs remain unbuilt pending authorized CE6 ARMV4I inputs. |
 | Apple authentication | The iPod service imports all four ICI operations. Factory settings associate ICI1 with entIPodDRM. The software mentions a v2 chip. Physical revision and CarPlay authorization remain unknown. |
-| NBT components | Eight ARMv4T objects compiled. Windows simulations covered USB transfers, usbmux, lockdown messages, iAP2 navigation and NCM framing. A complete receiver still needs CE integration and authorized pairing. |
+| NBT components | Host fixtures run TLS over usbmux, lockdown and iAP2 SYN. A separate lwIP IPv6 TCP fixture carries RTSP over NTB16. GNU partial links still require CE integration and authorized pairing. |
 | Screen and touch | The standalone ARM replay combines NBT conversion, the Hyundai decoder, the Enhance-style viewport and a local xcertplay touch report. Six synthetic frames matched the earlier RGB565 checksum in emulation. |
 | Vehicle | OEM focus, recovery, USB ownership, decoder throughput, audio, calls and microphone remain untested. |
 
 ## Try the host checks
 
-For the direct build use the [P02C reproduction steps](research/P02C-results.md#reproduction). The earlier [diagnostic](docs/diagnostic.md) also runs on mock data.
+For the direct build use the [P03B reproduction steps](research/P03B-results.md#reproduction-and-notices). The earlier [diagnostic](docs/diagnostic.md) also runs on mock data.
 
 On Windows x64 with Python 3.11+ and the .NET Framework 3.5 feature already available, run this from the repository root. No firmware or hardware is needed.
 

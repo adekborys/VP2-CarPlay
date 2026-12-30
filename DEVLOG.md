@@ -1,4 +1,7 @@
 # Dziennik prac
+## 2026-12-30 — P03B
+W default.hv znaleziono żądanie konfiguracji 2 dla VID Apple. Prześledzono wybór w Jacinto i USBD oraz sprawdzono tablicę funkcji USB. Rozszerzono diagnostykę o konflikty endpointów i alternatywne ustawienia. Połączono transport NBT z TLS oraz oddzielnie NCM z TCP i RTSP. Przygotowano prywatny pakiet z [kartą próby](docs/P03B-proba.md). [Raport P03B](research/P03B-results.md) opisuje ograniczenia BetterTools i materiałów FCC.
+
 ## 2026-12-30 — P03, natywne USB i uwierzytelnianie Apple
 Ustalono kryterium wyboru konfiguracji IPDHID i powiązanie USBHID z klientem iPod. W IPDSvc zidentyfikowano gałąź rozpoznawania wersji obejmującą reset. Oddzielono pasywny podgląd usług od laboratoryjnego odczytu USB. Połączono części NBT, lwIP, Mbed TLS i dekoder Hyundai w obrazie ARM/Thumb. [Raport i warunki pierwszej próby](research/P03-results.md). Bez uruchamiania na radiu.
 

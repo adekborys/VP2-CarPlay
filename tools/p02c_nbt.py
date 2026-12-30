@@ -77,11 +77,11 @@ def host():
                   + ncm[ncm.index("/* the frames of one block"):])
     (OUT/"nbt_boundaries.inc").write_text(NOTE+boundaries, "utf8")
     direct = ROOT/"src/Direct"
-    run(arm.lab.ZIG, "cc", "-std=c99", "-O2", "-I.", "-I"+str(direct),
+    run(arm.lab.ZIG, "cc", "-std=c99", "-O2", "-UNDEBUG", "-I.", "-I"+str(direct),
         ROOT/"tools/p02c_boundaries.c", "-o", "boundaries.exe")
     run(OUT/"boundaries.exe")
     run(arm.tool("g++"), "-std=c++98", "-march=armv4t", "-marm", "-O2", "-fkeep-static-functions",
-        "-x", "c++", "-c", direct/"usb_profile.h", "-o", "profile.o")
+        "-x", "c++", "-c", direct/"usb_mux.h", "-o", "profile.o")
     # Windows denies rename on this open file. Close it before replacing the state.
     nav = (CP/"cp_iap2.c").read_text("utf8")
     nav = nav.replace('open(NAV_STATE ".tmp", O_WRONLY', 'open(NAV_STATE ".tmp", O_BINARY | O_WRONLY')
@@ -102,7 +102,7 @@ def host():
         (OUT/src.name).write_text(NOTE+test, "utf8")
         extra = [CP/"cp_bplist.c"] if name == "bplist" else []
         exe = OUT/(name+".exe")
-        run(arm.lab.ZIG, "cc", "-O2", "-std=gnu99", "-I"+str(ROOT/"tools/nbt_host"),
+        run(arm.lab.ZIG, "cc", "-O2", "-UNDEBUG", "-std=gnu99", "-I"+str(ROOT/"tools/nbt_host"),
             "-I"+str(CP), "-I"+str(CP/"test_usb_stub"), src.name, *extra, "-o", exe)
         run(exe)
 

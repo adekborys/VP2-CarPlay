@@ -49,7 +49,7 @@ namespace VP2
             new string[] { "IPDACPAPI.dll", "ENTIPODDRM.dll", "IPDSVC.dll", "IPDApi.dll", "IPDHID.dll" },
             new string[] { "IPD1:", "ICI1:", "IHD*", "HID*", "UKW0:" }
 #if UKW_LAB
-            , new string[] { "Apple PID", "Active value", "Audio + HID", "Mux + NCM", "Interfaces" }
+            , new string[] { "Stock model", "Active value", "Active offers", "Mux + NCM", "Interfaces" }
 #endif
         };
 

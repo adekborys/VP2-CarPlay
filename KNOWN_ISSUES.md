@@ -1,4 +1,6 @@
 # Otwarte problemy
+- P03B. [Fabryczne żądanie konfiguracji 2](research/P03B-results.md#factory-selection-and-coexistence) zmienia ocenę znaczenia selektora IPDHID z P03. Zawartość tej konfiguracji, stan alternatywny i właściciele interfejsów na VP2 pozostają nieznani.
+- P03B. Brak potwierdzonego uprawnienia do narzędzi PB w BetterTools i wymaganych bibliotek CE6 ARMV4I w tym zestawie. Brak DLL RealVNC, źródła entropii CE i zaufanej sesji z iOS. Testy TLS z PSK dotyczą wyłącznie hosta. Dokumentacja FCC nie identyfikuje układu Apple w tym egzemplarzu.
 - P03. [IPDHID wybiera Audio + HID](research/P03-results.md#factory-usb-path). Nie ustalono konfiguracji telefonu na VP2 ani prawa do korzystania z mux i NCM. Kod rozpoznawania wersji ACP zawiera reset. Widoczność ICI1 nie potwierdza wersji ani uprawnień.
 - P03. Brak pełnej instalacji VS2005 SP1 i CE6 PB ARMV4I, DDK oraz projektu OS. DLL RealVNC pozostają nieskompilowane. Natywny EXE offline ma PE 0x1c2, ostrzeżenia wchar_t w pomocniczych obiektach libgcc i niezweryfikowane ABI. Brak sesji TLS i CarPlay.
 - P03. Brak zatwierdzonego startu niezależnego od jedynego USB i sprawdzonego odzyskiwania. Nie odłączać nośnika działającej aplikacji. [Warunki próby](research/P03-results.md#first-test-and-recovery--conditional-procedure).

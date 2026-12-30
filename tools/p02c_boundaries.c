@@ -3,7 +3,10 @@
 #include <assert.h>
 #include <stdio.h>
 #include <string.h>
-#include "usb_profile.h"
+#include "usb_mux.h"
+#ifdef NDEBUG
+#error Assertions required
+#endif
 
 static void say(const char *fmt, ...) { (void)fmt; }
 static unsigned frames;
@@ -48,6 +51,18 @@ static int stream_read(struct stream *s, unsigned char *out, unsigned n, unsigne
 }
 
 int main(void) {
+    struct Vp2Row rows[] = {
+        {{0,1,0,0},0}, {{1,3,0,0},0}, {{2,255,254,2},0},
+        {{3,2,13,0},0}, {{4,10,0,0},0}, {{4,10,0,1},1}
+    };
+    for (unsigned id=0; id<5; ++id)
+        assert(vp2_mux_callback(1452,rows,6,5,id) == (id == 2));
+    assert(!vp2_mux_callback(1452,rows,6,4,2));
+    rows[5].alt = 0;
+    assert(!vp2_mux_callback(1452,rows,6,5,2));
+    rows[5].alt = 1;
+    rows[5].descriptor.number = 1;
+    assert(!vp2_mux_callback(1452,rows,6,5,2));
     struct Vp2Interface set[] = {{4,10,0,1},{1,3,0,0},{2,255,254,2},{3,2,13,0},{5,2,13,0}};
     assert(vp2_candidate(1452,set,4,2) && vp2_candidate(1452,set,4,3) && vp2_candidate(1452,set,4,4));
     assert(!vp2_candidate(1452,set,4,1) && !vp2_candidate(1452,set,4,256));

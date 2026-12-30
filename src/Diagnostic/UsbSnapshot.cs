@@ -1,4 +1,4 @@
-// Isolated CE lab only. Link only with the reviewed, activation-free RealVNC profile.
+// Shared offline descriptor parser. Only the isolated CE lab can reference RealVNC.
 using System;
 using System.Runtime.InteropServices;
 
@@ -6,6 +6,7 @@ namespace VP2
 {
     internal static class UsbSnapshot
     {
+#if UKW_LAB
         const string Library = "ceusbkwrapper.dll";
         [DllImport(Library)] static extern IntPtr UkwOpenDriver();
         [DllImport(Library)] static extern void UkwCloseDriver(IntPtr h);
@@ -15,6 +16,7 @@ namespace VP2
         [DllImport(Library)] static extern int UkwGetConfig(IntPtr dev, out byte active);
         [DllImport(Library)] static extern int UkwGetConfigDescriptor(IntPtr dev, int index,
             [Out] byte[] data, int size, out int used);
+#endif
 
         static void Require(bool ok) { if (!ok) throw new InvalidOperationException(); }
 
@@ -27,9 +29,11 @@ namespace VP2
                 configs.Length <= 16 && device[17] == configs.Length);
             bool[] values = new bool[256];
             string oem = "-", candidate = "-", ids = "-";
+            // Stock 13.00.80.01 requests value 2. The Jacinto fallback is index 0.
+            string stock = "?", activeLink = "no";
             foreach (byte[] b in configs)
             {
-                Require(b.Length >= 9 && b[0] == 9 && b[1] == 2 &&
+                Require(b.Length >= 9 && b.Length <= 8192 && b[0] == 9 && b[1] == 2 &&
                     BitConverter.ToUInt16(b, 2) == b.Length && b[4] > 0 && b[4] <= 32 &&
                     b[5] != 0 && !values[b[5]]);
                 values[b[5]] = true;
@@ -40,6 +44,7 @@ namespace VP2
                 bool[] seen = new bool[65536];
                 int[] pairs = new int[256];
                 int[] alts = new int[256];
+                int[] owner = new int[256];
                 int p = 9, rows = 0;
                 while (p < b.Length)
                 {
@@ -64,6 +69,7 @@ namespace VP2
                     }
                     p += 9;
                     int rx = 0, tx = 0;
+                    bool[] endpoints = new bool[256];
                     while (p < b.Length)
                     {
                         Require(p + 2 <= b.Length && b[p] >= 2 && p + b[p] <= b.Length);
@@ -73,6 +79,10 @@ namespace VP2
                         {
                             Require(b[p] >= 7 && --ep >= 0 && (b[p+2] & 15) != 0 &&
                                 (b[p+2] & 112) == 0);
+                            int address = b[p+2];
+                            Require(!endpoints[address] && (owner[address] == 0 || owner[address] == id+1));
+                            endpoints[address] = true;
+                            owner[address] = id+1;
                             if ((b[p+3] & 3) == 2)
                             {
                                 Require(BitConverter.ToUInt16(b, p+4) != 0);
@@ -92,8 +102,12 @@ namespace VP2
                 }
                 Require(count == b[4]);
                 if (audio && hid && oem == "-") oem = b[5].ToString();
-                if (mux >= 0 && ctrl >= 0 && slave == ctrl + 1 && slave != mux &&
-                    data[slave] && pairs[mux] == 1 && alts[mux] == 0 && pairs[slave] == 1)
+                bool link = mux >= 0 && ctrl >= 0 && slave == ctrl + 1 && slave != mux &&
+                    data[slave] && pairs[mux] == 1 && alts[mux] == 0 && pairs[slave] == 1;
+                if (b[5] == 2 || stock == "?")
+                    stock = b[5] + (link ? " link" : " no link") + (audio && hid ? " A+H" : "");
+                if (b[5] == active && link) activeLink = "alt " + alts[slave];
+                if (link)
                 {
                     ids = candidate == "-" ? mux + "/" + ctrl + "/" + slave + " alt " + alts[slave] : "?";
                     candidate = candidate == "-" ? b[5].ToString() : "multiple";
@@ -101,9 +115,10 @@ namespace VP2
             }
             Require(active == 0 || values[active]);
             return new string[] { BitConverter.ToUInt16(device,10).ToString("X4"), active.ToString(),
-                oem, candidate, ids };
+                oem, candidate, ids, stock, active == 0 ? "unknown" : activeLink };
         }
 
+#if UKW_LAB
         internal static string[] Read()
         {
             try
@@ -133,7 +148,8 @@ namespace VP2
                             Array.Copy(buffer, configs[i], used);
                         }
                         Require(UkwGetConfig(list[0], out after) != 0 && active == after);
-                        return Analyze(device, active, configs);
+                        string[] a = Analyze(device, active, configs);
+                        return new string[] { a[5], a[1], a[6], a[3], a[4] };
                     }
                     finally { if (n > 0 && n <= list.Length) UkwReleaseDeviceList(h, list, n); }
                 }
@@ -141,5 +157,6 @@ namespace VP2
             }
             catch (Exception) { return new string[] { "unavailable", "?", "?", "?", "?" }; }
         }
+#endif
     }
 }

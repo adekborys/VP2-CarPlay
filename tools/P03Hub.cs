@@ -79,7 +79,7 @@ internal static class Hub
                 for (int j = 4; j <= 26; j++) Require(info[j] == end[j]);
                 Require(BitConverter.ToInt32(end,31) == 1);
                 string[] report = UsbSnapshot.Analyze(device, info[22], configs);
-                Console.WriteLine("Apple PID, active, Audio+HID, mux+NCM, interfaces = " + String.Join(" | ", report));
+                Console.WriteLine("Apple PID, PC active, first Audio+HID, mux+NCM, interfaces, VP2 model, PC active offers = " + String.Join(" | ", report));
                 foreach (byte[] b in configs)
                 {
                     Console.WriteLine("config {0} interfaces {1}", b[5], b[4]);

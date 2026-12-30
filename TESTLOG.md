@@ -1,4 +1,11 @@
 # Dziennik testów
+## 2026-12-30 — P03B
+
+- Analiza statyczna. Potwierdzono wartość 2, ścieżkę wyboru, 42 wskaźniki USBD i trzy zgodne eksporty. Rozwiązano importy USBHID, IPDSvc, entIPodDRM oraz VP2NativeLab. [Polecenia i wyniki](research/P03B-results.md).
+- Host, PASS. Po wykryciu NDEBUG w Zig -O2 ponowiono testy z -UNDEBUG. Dla 64 i 512 B po dwa uzgodnienia TLS 1.2 z losowym PSK, StartService, SYN iAP2 i odłączenie. Oddzielnie sześć ramek NTB16, TCP/IPv6, podzielony SETUP i odpowiedź CSeq. Regresje NBT, CF, kolizja HID/NCM, rozdzielenie programów oraz manifest ZIP przeszły. PC wykrył jeden koncentrator i zero urządzeń Apple.
+- GNU ARMv4T. Dwa nowe obiekty po częściowym linkowaniu, 88 912 i 92 928 B. Emulacja dotyczy wyłącznie wcześniejszego PE UDP. Obie próby uszkodzenia odrzucone, cztery scenariusze wyjścia przeszły.
+- CEUSBKWrapper zatrzymany przed kompilacją. Brak testów DLL, sesji z telefonem, sprzętu i odzyskiwania. Dostęp do pikseli zdjęć FCC nie powiódł się.
+
 ## 2026-12-30 — P03
 
 - Analiza statyczna 13.00.80.01. Zweryfikowano ZIP, drugie przypisanie HID, wybór Audio + HID, wywołania ICI oraz ścieżki startu i zapisu licznika. [Dowody i polecenia](research/P03-results.md).

@@ -1,5 +1,7 @@
 # VP2 Diagnostic Tool v0.2
 
+**P03B hold.** Use the [current package and recovery checklist](P03B-proba.md) for 13.00.80.01. Build with `local\py\python.exe -B tools/p03b_kit.py` and compare with `local\py\python.exe -B tools/p03b_kit.py --verify`. The PC tool models configuration value 2. Only VP2Services.exe is a potential future vehicle candidate. The older P02 launch section below is historical.
+
 [P03](../research/P03-results.md) adds a ninth Device Manager page. **Prev** from System lists visibility of IPD1, ICI1, IHD*, HID* and UKW0 using FindFirstDevice and FindClose. “Listed” establishes a matching registration only. “Unseen / ?” includes denied or unsupported searches. This build never opens a stream. UsbLabOnly is a separate laboratory build with a tenth page and a native dependency. Keep it off the radio.
 
 ## Reproduce on Windows
