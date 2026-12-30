@@ -11,17 +11,23 @@ static void request_key_frame(void) { session.attached = 0; }
 
 #define CAPACITY (1u << 20)
 _Alignas(32) static u8 frame[CAPACITY + 4096];
+#ifdef VP2_NTB
+int offline_start(void);
+unsigned offline_headers(unsigned char *, unsigned);
+#endif
 
 int reset_session(void) {
     if (h264_need(MAX_W, MAX_H) > sizeof arena) return -1;
+#ifdef VP2_NTB
+    if (offline_start()) return -1;
+#endif
     session = (Direct){0};
     restart_video();
     y2r_init();
     return 0;
 }
 
-/* Local fixture only: BE32 byte count followed by complete 4-byte-length NALs.
- * Include SPS and PPS with the IDR. No RTSP, pairing, USB or key storage. */
+/* Local BE32 length plus 4-byte-length NALs. VP2_NTB supplies SPS/PPS separately. */
 static u32 be32(const u8 *p) {
     return (u32)p[0] << 24 | (u32)p[1] << 16 | (u32)p[2] << 8 | p[3];
 }
@@ -51,6 +57,16 @@ int receive_bytes(const u8 *src, u32 length) {
         /* NBT keeps valid prefixes. A complete fixture must convert in full. */
         if (annexb_convert(frame, n, 4, frame, n, &key) != n || (session.waiting && !key))
             return -2;
+#ifdef VP2_NTB
+        if (key) {
+            u8 params[4096];
+            u32 extra = offline_headers(params, sizeof params);
+            if (!extra || extra > CAPACITY-n) return -4;
+            for (u32 i = n; i; i--) frame[extra+i-1] = frame[i-1];
+            memcpy(frame, params, extra);
+            n += extra;
+        }
+#endif
         memset(frame + n, 0, 4096);
         u32 before = session.frames;
         int result = video(frame, n);

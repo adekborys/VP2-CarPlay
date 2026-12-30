@@ -1,4 +1,11 @@
 # Dziennik testów
+## 2026-12-30 — P03
+
+- Analiza statyczna 13.00.80.01. Zweryfikowano ZIP, drugie przypisanie HID, wybór Audio + HID, wywołania ICI oraz ścieżki startu i zapisu licznika. [Dowody i polecenia](research/P03-results.md).
+- Host, PASS. Dwa EXE CF 3.5, 9 i 10 stron, sześć rozmiarów, parser konfiguracji, błędny Union, 86 ucięć, zerowa długość i duplikat. Regresje P02, ośmiu obiektów NBT i testów P02C przeszły. Windows wykrył jeden koncentrator, zero urządzeń Apple.
+- Emulacja ARM926, PASS. VP2NativeLab.exe 131 072 B, PE 0x1c2, CE 6.0, 21 importów. NCM, lwIP, plist i avcC, trzy przebiegi po sześć klatek RGB565 43d31801, wyjście czasowe po jednej klatce. Odrzucono uszkodzony obraz wejściowy i blok NTB. Regresja VP2DirectReplay przeszła cztery scenariusze.
+- Blokada przed build.exe. Przygotowano źródła CEUSBKWrapper z kontrolą układu pól. Brak licencjonowanej instalacji PB, SDK i DDK. Brak testów loadera CE, iPhone’a, fizycznego układu i odzyskiwania VP2.
+
 ## 2026-12-30 — P02C
 
 - S1. ZIP 13.00.80.01 zweryfikowany. Trzy przypisania VID 05AC, ICI1 przypisany do entIPodDRM, ślady obsługi v2. Rewizja fizyczna nieznana.

@@ -44,7 +44,8 @@ internal class Host
         }
         Check(Layout.Map(Rectangle.Empty, 0, 0).X < 0, "empty");
         Check(!Layout.Exit(new Point(313,0)) && !Layout.Exit(new Point(314,46)), "exit boundary");
-        Check(Layout.Step(0,-1) == 7 && Layout.Step(7,1) == 0, "navigation");
+        int last = Probes.Titles.Length - 1;
+        Check(Layout.Step(0,-1) == last && Layout.Step(last,1) == 0, "navigation");
         Check(!Layout.Expired(89999, 0) && Layout.Expired(90000, 0), "idle deadline");
         Check(Layout.Expired(Int32.MinValue + 89999, Int32.MaxValue), "tick wrap");
         byte[] mock = new byte[36];
@@ -77,7 +78,7 @@ internal class Host
             t.Save("pattern.png", ImageFormat.Png);
             t = d.Draw(0, null, true, 4, 20, new Point(-1,-1), "");
             Check(before != t.GetPixel(66,130).R, "refresh");
-            Console.WriteLine("PASS 8 reports, exit paint, contact, bars, bitmap and motion");
+            Console.WriteLine("PASS {0} reports, exit paint, contact, bars, bitmap and motion", last + 1);
         }
     }
 }

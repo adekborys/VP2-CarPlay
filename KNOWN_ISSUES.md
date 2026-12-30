@@ -1,4 +1,7 @@
 # Otwarte problemy
+- P03. [IPDHID wybiera Audio + HID](research/P03-results.md#factory-usb-path). Nie ustalono konfiguracji telefonu na VP2 ani prawa do korzystania z mux i NCM. Kod rozpoznawania wersji ACP zawiera reset. Widoczność ICI1 nie potwierdza wersji ani uprawnień.
+- P03. Brak pełnej instalacji VS2005 SP1 i CE6 PB ARMV4I, DDK oraz projektu OS. DLL RealVNC pozostają nieskompilowane. Natywny EXE offline ma PE 0x1c2, ostrzeżenia wchar_t w pomocniczych obiektach libgcc i niezweryfikowane ABI. Brak sesji TLS i CarPlay.
+- P03. Brak zatwierdzonego startu niezależnego od jedynego USB i sprawdzonego odzyskiwania. Nie odłączać nośnika działającej aplikacji. [Warunki próby](research/P03-results.md#first-test-and-recovery--conditional-procedure).
 - P02C. Brak potwierdzonej drogi do wyboru konfiguracji i jednoczesnej obsługi usbmux i NCM bez trwałej zmiany powiązań. Wariant RealVNC obejmuje deskryptory już aktywnej konfiguracji. Do kompilacji DLL brakuje Platform Buildera CE 6.0 ARMV4I i USB DDK.
 - P02C. ICI1 i obsługa v2 w IPDSvc nie ustalają rewizji, ABI, współdzielenia ani autoryzacji CarPlay. Obiekty NBT wymagają integracji z CE, weryfikacji zaufania TLS, obsługi sesji, dźwięku i mikrofonu. Odtwarzanie i raporty HID są lokalne. [Warunki próby sprzętowej](research/P02C-results.md#hardware-hold).
 - P02B. W fabrycznym USB LoadClients nie ma jawnego wpisu VID 0x1314 ani klasy 255. Ogólne przypisanie MTP nie potwierdza obsługi dowolnych transferów bulk. Konfiguracja po starcie VP2 pozostaje nieznana. Nie zastępować sterownika i nie importować BOX.REG.

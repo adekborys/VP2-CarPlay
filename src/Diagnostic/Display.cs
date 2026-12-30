@@ -62,7 +62,7 @@ namespace VP2
             for (int pt = 13; pt > 5; pt--)
             {
                 Font font = new Font("Tahoma", pt, style);
-                SizeF size = g.MeasureString("VP2 Diagnostic Tool v0.1", font);
+                SizeF size = g.MeasureString("VP2 Diagnostic Tool v0.2", font);
                 if (size.Height <= 21 && size.Width <= 225) return font;
                 font.Dispose();
             }
@@ -86,7 +86,11 @@ namespace VP2
             using (Graphics g = Graphics.FromImage(buffer))
             {
                 g.Clear(Navy);
-                Text(g, "VP2 Diagnostic Tool v0.1", bold, Color.White, 9, 1);
+#if UKW_LAB
+                Text(g, "USB LAB ONLY", bold, Color.White, 9, 1);
+#else
+                Text(g, "VP2 Diagnostic Tool v0.2", bold, Color.White, 9, 1);
+#endif
                 Box(g, Color.FromArgb(184, 42, 48), 314, 0, 86, 46);
                 Text(g, "EXIT", bold, Color.White, 336, 12);
                 if (test)

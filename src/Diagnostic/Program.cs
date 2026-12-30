@@ -3,7 +3,7 @@ using System.Drawing;
 using System.Reflection;
 using System.Windows.Forms;
 
-[assembly: AssemblyVersion("0.1.0.0")]
+[assembly: AssemblyVersion("0.2.0.0")]
 
 namespace VP2
 {
@@ -24,7 +24,7 @@ namespace VP2
 
         Diagnostic()
         {
-            Text = "VP2 Diagnostic Tool v0.1";
+            Text = "VP2 Diagnostic Tool v0.2";
             FormBorderStyle = FormBorderStyle.None;
             Bounds = Screen.PrimaryScreen.Bounds;
             KeyDown += OnKey;

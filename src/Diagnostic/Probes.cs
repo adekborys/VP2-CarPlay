@@ -17,10 +17,26 @@ namespace VP2
         [DllImport(Core, CharSet=CharSet.Unicode)] static extern IntPtr GetModuleHandleW(string name);
         [DllImport(Core, CharSet=CharSet.Unicode)] static extern IntPtr GetProcAddressW(IntPtr module, string name);
         [DllImport(Core, CharSet=CharSet.Unicode)] static extern uint GetFileAttributesW(string path);
+        [DllImport(Core, CharSet=CharSet.Unicode)]
+        static extern IntPtr FindFirstDevice(int search, string name, [In, Out] byte[] info);
+        [DllImport(Core)] static extern int FindClose(IntPtr search);
+
+        static string Device(string pattern)
+        {
+            // CE32 DEVMGR_DEVICE_INFORMATION. Only retain the search result.
+            byte[] info = new byte[12 + 2 * (6 + 3 * 260)];
+            BitConverter.GetBytes(info.Length).CopyTo(info, 0);
+            IntPtr search = FindFirstDevice(0, pattern, info); // DeviceSearchByLegacyName
+            if (search == new IntPtr(-1) || search == IntPtr.Zero) return "unseen / ?";
+            return FindClose(search) != 0 ? "listed" : "close error";
+        }
 
         internal static readonly string[] Titles = {
             "System", "System libraries", "Graphics API", "USB", "Audio",
-            "DSP", "DirectShow / video", "Apple accessory"
+            "DSP", "DirectShow / video", "Apple accessory", "Device Manager"
+#if UKW_LAB
+            , "USB lab only"
+#endif
         };
         static readonly string[][] Catalog = {
             new string[] { "Windows CE", "CPU", "RAM free / total", "Display DC", "GDI levels R/G/B" },
@@ -30,7 +46,11 @@ namespace VP2
             new string[] { "waveapi.dll", "wavedev2_champ.dll", "entAudioCore.dll", "entAudioRouter.dll", "msdmo.dll" },
             new string[] { "dsplinkapi.dll", "dspbioslink.dll", "dspload_jacinto.dll", "dspmanager.dll", "entVideoSink.dll" },
             new string[] { "quartz.dll", "mp4parser.dll", "entVideoAppCE.dll", "adeaacdecoder.dll", "adesbcdmo.dll" },
-            new string[] { "IPDACPAPI.dll", "ENTIPODDRM.dll", "IPDSVC.dll", "IPDApi.dll", "IPDHID.dll" }
+            new string[] { "IPDACPAPI.dll", "ENTIPODDRM.dll", "IPDSVC.dll", "IPDApi.dll", "IPDHID.dll" },
+            new string[] { "IPD1:", "ICI1:", "IHD*", "HID*", "UKW0:" }
+#if UKW_LAB
+            , new string[] { "Apple PID", "Active value", "Audio + HID", "Mux + NCM", "Interfaces" }
+#endif
         };
 
         internal static string Label(int page, int row) { return Catalog[page][row]; }
@@ -105,13 +125,17 @@ namespace VP2
 
         internal static string[] Read(int page)
         {
+#if UKW_LAB
+            if (page == 9) return UsbSnapshot.Read();
+#endif
             string[] results = new string[Catalog[page].Length];
             for (int i = 0; i < results.Length; i++)
             {
                 string name = Label(page, i);
                 try
                 {
-                    if (page == 0) results[i] = SystemValue(i);
+                    if (page == 8) results[i] = Device(name);
+                    else if (page == 0) results[i] = SystemValue(i);
                     else if (page == 2)
                     {
                         IntPtr module = GetModuleHandleW(Core);

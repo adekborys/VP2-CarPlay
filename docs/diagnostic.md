@@ -1,4 +1,6 @@
-# VP2 Diagnostic Tool v0.1
+# VP2 Diagnostic Tool v0.2
+
+[P03](../research/P03-results.md) adds a ninth Device Manager page. **Prev** from System lists visibility of IPD1, ICI1, IHD*, HID* and UKW0 using FindFirstDevice and FindClose. “Listed” establishes a matching registration only. “Unseen / ?” includes denied or unsupported searches. This build never opens a stream. UsbLabOnly is a separate laboratory build with a tenth page and a native dependency. Keep it off the radio.
 
 ## Reproduce on Windows
 
@@ -43,7 +45,7 @@ The sample compiles `native/Pixel.pas` with `-Twince -Cparmv4t -CTthumbinterwork
 
 ## Read the report
 
-- **Prev / Next** cycle through eight pages. Reopening a page samples it again. Windows CE version, SYSTEM_INFO architecture and processor type, free and total physical RAM, display DC size, bits per pixel per plane and plane count come from CoreDLL.
+- **Prev / Next** cycle through nine pages. Reopening a page samples it again. Windows CE version, SYSTEM_INFO architecture and processor type, free and total physical RAM, display DC size, bits per pixel per plane and plane count come from CoreDLL.
 - **GDI levels** counts channel changes across a 256-step grey ramp using GetNearestColor. A result of 32 / 64 / 32 is consistent with 5/6/5 quantization. Driver mapping can differ from panel or framebuffer layout. Channel order, stride and actual LCD resolution remain unknown.
 - **mapped** means GetModuleHandleW returned a handle. **file** means an entry is visible under `\Windows`. **unseen** means neither check succeeded. ROM layout, permissions or a different path can hide a module. Only listed candidates are checked.
 - **export** and **unresolved** describe symbol lookup in the already mapped CoreDLL. **?** indicates a failed or unavailable probe. These checks never load optional libraries, open devices, start COM filters or call Apple, USB, DSP or audio services.

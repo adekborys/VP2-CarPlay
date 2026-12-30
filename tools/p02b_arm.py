@@ -29,7 +29,7 @@ def align(n, size):
     return (n + size - 1) & -size
 
 
-def pe(code, data, symbols):
+def pe(code, data, symbols, machine=0x1c0):
     # IAT and lookup table precede the descriptors, as in Grandeur's tools/mkpe.py.
     rw = symbols["IAT"] - BASE
     n = len(IMPORTS)
@@ -53,8 +53,7 @@ def pe(code, data, symbols):
     header = bytearray(512)
     header[:2] = b"MZ"
     struct.pack_into("<I", header, 60, 128)
-    # ARM state, interworking returns. Keep the actual ARM type, no Thumb relabelling.
-    coff = struct.pack("<4sHHIIIHH", b"PE\0\0", 0x1c0, 2, 0, 0, 0, 224, 0x10f)
+    coff = struct.pack("<4sHHIIIHH", b"PE\0\0", machine, 2, 0, 0, 0, 224, 0x10f)
     opt = struct.pack("<HBBIIIIIIIIIHHHHHHIIIIHHIIIIII", 0x10b, 2, 0, cx, dx,
                       end-rw-len(raw), symbols["entry"]-BASE, 4096, rw, BASE, 4096, 512,
                       6, 0, 0, 0, 6, 0, 0, align(end, 4096), 512, 0, 9, 0,
@@ -70,7 +69,8 @@ def pe(code, data, symbols):
     return bytes(header) + code.ljust(cx, b"\0") + raw.ljust(dx, b"\0")
 
 
-def build(*, output=OUT, fixture=None, includes=lab.INCLUDES, sources=lab.SHARED, target="VP2Replay.exe"):
+def build(*, output=OUT, fixture=None, includes=lab.INCLUDES, sources=lab.SHARED,
+          target="VP2Replay.exe", thumb_source=None):
     def run(*args):
         subprocess.run(args, cwd=output, check=True)
 
@@ -94,7 +94,7 @@ def build(*, output=OUT, fixture=None, includes=lab.INCLUDES, sources=lab.SHARED
 ENTRY(entry)
 SECTIONS {
     . = 0x11000;
-    .text : { *(.text*) *(.rodata*) }
+    .text : { *(.text*) *(.rodata*) *(.glue_7*) }
     . = ALIGN(4096);
     IAT = .;
     . += 4096;
@@ -104,18 +104,33 @@ SECTIONS {
     /DISCARD/ : { *(.ARM.exidx*) *(.ARM.extab*) *(.comment) *(.note*) }
 }
 """, "ascii")
-    run(tool("gcc"), "-mcpu=arm926ej-s", "-marm", "-mfloat-abi=soft", "-mno-unaligned-access",
-            "-O2", "-fno-strict-aliasing", "-fwrapv", "-fshort-wchar", "-ffreestanding",
-            "-fno-builtin", "-nostdlib", "-Wl,-T,link.ld", *includes, *sources,
+    flags = ["-mcpu=arm7tdmi" if thumb_source else "-mcpu=arm926ej-s", "-mfloat-abi=soft",
+             "-mno-unaligned-access", "-O2", "-fno-strict-aliasing", "-fwrapv", "-fshort-wchar",
+             "-ffreestanding", "-fno-builtin", "-nostdlib", *includes]
+    extra = []
+    machine = 0x1c0
+    if thumb_source:
+        flags += ["-mthumb-interwork", "-ffunction-sections", "-fdata-sections"]
+        run(tool("gcc"), *flags, "-mthumb", "-c", thumb_source, "-o", "thumb.o")
+        extra = ["thumb.o", "-Wl,--gc-sections"]
+    run(tool("gcc"), *flags, "-marm", "-Wl,-T,link.ld", *sources, *extra,
             lab.SRC/"ce.c", "imports.S", "-lgcc", "-o", "replay.elf")
     for section in ("text", "data"):
         run(tool("objcopy"), "-O", "binary", "-j", "."+section, "replay.elf", section+".bin")
     lines = subprocess.check_output([tool("nm"), "replay.elf"], cwd=output, text=True)
     symbols = {name: int(addr,16) for addr,kind,name in (s.split() for s in lines.splitlines() if len(s.split()) == 3)}
-    image = pe((output/"text.bin").read_bytes(), (output/"data.bin").read_bytes(), symbols)
+    if thumb_source:
+        # Mixed CE image. Require an actual Thumb function and an ARM entry.
+        table = subprocess.check_output([tool("readelf"), "-Ws", "replay.elf"], cwd=output, text=True)
+        states = {f[-1]: int(f[1], 16) & 1 for line in table.splitlines()
+                  if len(f := line.split()) == 8 and f[3] == "FUNC"}
+        if states.get("entry") != 0 or states.get("bp_decode") != 1:
+            raise ValueError("No ARM to Thumb interworking payload")
+        machine = 0x1c2
+    image = pe((output/"text.bin").read_bytes(), (output/"data.bin").read_bytes(), symbols, machine)
     info = p01.pe(image)
     if (info["machine"], info["subsystem"], info["target"], info["imports"]) != (
-            "0x1c0", 9, "6.0", {"COREDLL.dll": IMPORTS}):
+            hex(machine), 9, "6.0", {"COREDLL.dll": IMPORTS}):
         raise ValueError(info)
     (output/target).write_bytes(image)
     print(target, len(image), "mapped", p01.uint(image, 128+80), "imports", len(IMPORTS))

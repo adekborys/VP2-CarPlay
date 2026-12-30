@@ -1,0 +1,24 @@
+/* Only the offline Ethernet/IPv6/UDP input path. */
+#define NO_SYS 1
+#define SYS_LIGHTWEIGHT_PROT 0
+#define LWIP_TIMERS 0
+#define LWIP_NETCONN 0
+#define LWIP_SOCKET 0
+#define LWIP_IPV4 0
+#define LWIP_ARP 0
+#define LWIP_ETHERNET 1
+#define LWIP_IPV6 1
+#define LWIP_IPV6_MLD 0
+#define LWIP_IPV6_AUTOCONFIG 0
+#define LWIP_IPV6_REASS 0
+#define LWIP_IPV6_FRAG 0
+#define LWIP_IPV6_DUP_DETECT_ATTEMPTS 0
+#define LWIP_TCP 0
+#define LWIP_UDP 1
+#define LWIP_ICMP 0
+#define LWIP_ICMP6 1
+#define LWIP_STATS 0
+#define LWIP_NOASSERT 1
+#define MEM_ALIGNMENT 4
+#define PBUF_POOL_SIZE 8
+#define PBUF_POOL_BUFSIZE 1600

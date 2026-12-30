@@ -11,6 +11,8 @@
 Celem jest przewodowy CarPlay przez fabryczne USB VP2 z 13.00.80.01, bez dodatkowego sprzętu. [Szczegóły P02C](research/P02C-results.md).
 
 - [x] P02C. Ustalić fabryczne przypisania Apple i ICI1, skompilować moduły NBT do obiektów ARM, sprawdzić symulacje oraz odtwarzanie obrazu i dotyk w ARM926. Przygotować źródła wariantu diagnostycznego RealVNC.
+- [x] P03, część offline. [Analiza IPDHID, IPDSvc i startu](research/P03-results.md), diagnostyka usług CF, odczyt USB na PC i wariant dla laboratorium CE, integracja NCM, lwIP, plist i dekodera w PE 0x1c2.
+- [ ] P03, pierwsza próba. Uzyskać potwierdzoną procedurę odzyskiwania i zgodę właściciela. Zmierzyć zachowanie fabrycznego iPoda oraz porównać deskryptory na PC. Równoczesna obserwacja usług na VP2 wymaga zwolnienia portu bez wyjmowania nośnika działającego programu.
 - [ ] P03a. Uzyskać dokumentację OEM dotyczącą USBCheckConfiguration, dostępu do EP0, wyboru konfiguracji i współdzielenia interfejsów. Sprawdzić usbmux i NCM w jednej konfiguracji, alternatywne ustawienie danych, rozłączenie i ponowną enumerację. Zbudować DLL w izolowanym CE 6.0 ARMV4I z DDK i zweryfikować ABI. Nie instalować na VP2.
 - [ ] P03b. Ustalić wersję układu i protokołu Apple oraz zatwierdzony dostęp do funkcji uwierzytelniania dla iAP2 i AirPlay. Potwierdzić współdzielenie z IPDSvc. Nie odczytywać prywatnych danych uwierzytelniających.
 - [ ] P04. Zweryfikować na hoście pełne połączenie NBT, lwIP/IPv6, zaufanie i TLS, obsługę zerwania sesji, negocjację obrazu, dotyk HID oraz audio. Wykluczyć zapis danych parowania na radiu.

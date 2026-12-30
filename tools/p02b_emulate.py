@@ -93,6 +93,10 @@ def emulate(image, symbols, width, height, stop, direct=False):
 
     cpu.hook_add(UC_HOOK_CODE, hook, begin=stubs, end=stubs+4*len(arm.IMPORTS)-1)
     cpu.emu_start(base+arm.p01.uint(image,128+40), stubs+4092, timeout=60000000)
+    if stop == "reject":
+        assert cpu.reg_read(UC_ARM_REG_PC) == stubs+4092 and cpu.reg_read(reg[0]) == 1
+        assert procedure == frames == destroyed == 0
+        return
     assert cpu.reg_read(UC_ARM_REG_PC)==stubs+4092 and cpu.reg_read(reg[0])==0 and destroyed==1
     if direct and stop == "timeout":
         assert frames == 1 and not touches and words(symbols["session"],2) == (1,0)
