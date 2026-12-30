@@ -1,4 +1,7 @@
 # Dziennik prac
+## 2026-12-30 — P02C, fabryczne USB
+Priorytetem jest natywny przewodowy CarPlay bez dodatkowego sprzętu. Wstrzymano Carlinkit. Ustalono fabryczne przypisania Apple i ICI1. Skompilowano osobne obiekty NBT dla ARMv4T, wyłączając zatrzymywanie procesów BMW i zastępując kopiowanie SSE. Połączono konwersję NBT z dekoderem Hyundai i lokalnym raportem dotyku xcertplay w odtwarzaczu offline. Przygotowano diagnostyczne źródła RealVNC bez automatycznej aktywacji. [Dowody, licencje, ograniczenia i polecenia](research/P02C-results.md).
+
 ## 2026-12-30 — P02B, fabryczna konfiguracja USB
 Zweryfikowano w pamięci dwa pliki konfiguracyjne obrazu 13.00.80.01. W gałęzi USB znaleziono ogólne przypisanie do MTP i brak jawnego przypisania obu identyfikatorów Carlinkit. Dodano tryb odczytu deskryptorów na PC bez zajmowania interfejsu i wysyłania poleceń AutoKit. [Analiza i reprodukcja](research/P02B-results.md#factory-usb-bindings-checked-on-30-december-2026). Bez montowania rejestru i uruchamiania kodu producenta.
 

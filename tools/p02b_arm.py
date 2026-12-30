@@ -70,22 +70,27 @@ def pe(code, data, symbols):
     return bytes(header) + code.ljust(cx, b"\0") + raw.ljust(dx, b"\0")
 
 
-def build():
+def build(*, output=OUT, fixture=None, includes=lab.INCLUDES, sources=lab.SHARED, target="VP2Replay.exe"):
+    def run(*args):
+        subprocess.run(args, cwd=output, check=True)
+
     lab.verify(lab.SANTA)
     lab.verify(lab.GRANDEUR)
-    OUT.mkdir(parents=True, exist_ok=True)
+    output.mkdir(parents=True, exist_ok=True)
     inv = json.loads((lab.ROOT/"local/p01/inventory.json").read_text("utf8"))
     core = next(m for r in inv["xip"] for k,m in r["modules"].items() if k.lower()=="coredll.dll")
     if inv["sha256"] != p01.SHA or set(IMPORTS) - set(core["exports"].values()):
         raise ValueError("Review VP2 image / CoreDLL mismatch")
     # Embed only our own synthetic fixture. No external media path in the application.
-    lab.fixtures("arm", "testsrc2=s=800x480:r=30", 1, "-crf 24", 6)
+    if fixture is None:
+        fixture = "arm.wire"
+        lab.fixtures("arm", "testsrc2=s=800x480:r=30", 1, "-crf 24", 6)
     asm = ['.section .rodata', '.global fixture, fixture_end', 'fixture:',
-           '.incbin "arm.wire"', 'fixture_end:', '.text', '.arm']
+           f'.incbin "{fixture}"', 'fixture_end:', '.text', '.arm']
     for i, name in enumerate(IMPORTS):
         asm += [".global "+name, name+":", f"ldr ip, =IAT+{4*i}", "ldr ip, [ip]", "bx ip"]
-    (OUT/"imports.S").write_text("\n".join(asm)+"\n", "ascii")
-    (OUT/"link.ld").write_text("""
+    (output/"imports.S").write_text("\n".join(asm)+"\n", "ascii")
+    (output/"link.ld").write_text("""
 ENTRY(entry)
 SECTIONS {
     . = 0x11000;
@@ -99,21 +104,21 @@ SECTIONS {
     /DISCARD/ : { *(.ARM.exidx*) *(.ARM.extab*) *(.comment) *(.note*) }
 }
 """, "ascii")
-    lab.run(tool("gcc"), "-mcpu=arm926ej-s", "-marm", "-mfloat-abi=soft", "-mno-unaligned-access",
+    run(tool("gcc"), "-mcpu=arm926ej-s", "-marm", "-mfloat-abi=soft", "-mno-unaligned-access",
             "-O2", "-fno-strict-aliasing", "-fwrapv", "-fshort-wchar", "-ffreestanding",
-            "-fno-builtin", "-nostdlib", "-Wl,-T,link.ld", *lab.INCLUDES, *lab.SHARED,
+            "-fno-builtin", "-nostdlib", "-Wl,-T,link.ld", *includes, *sources,
             lab.SRC/"ce.c", "imports.S", "-lgcc", "-o", "replay.elf")
     for section in ("text", "data"):
-        lab.run(tool("objcopy"), "-O", "binary", "-j", "."+section, "replay.elf", section+".bin")
-    lines = subprocess.check_output([tool("nm"), "replay.elf"], cwd=OUT, text=True)
+        run(tool("objcopy"), "-O", "binary", "-j", "."+section, "replay.elf", section+".bin")
+    lines = subprocess.check_output([tool("nm"), "replay.elf"], cwd=output, text=True)
     symbols = {name: int(addr,16) for addr,kind,name in (s.split() for s in lines.splitlines() if len(s.split()) == 3)}
-    image = pe((OUT/"text.bin").read_bytes(), (OUT/"data.bin").read_bytes(), symbols)
+    image = pe((output/"text.bin").read_bytes(), (output/"data.bin").read_bytes(), symbols)
     info = p01.pe(image)
     if (info["machine"], info["subsystem"], info["target"], info["imports"]) != (
             "0x1c0", 9, "6.0", {"COREDLL.dll": IMPORTS}):
         raise ValueError(info)
-    (OUT/"VP2Replay.exe").write_bytes(image)
-    print("VP2Replay.exe", len(image), "mapped", p01.uint(image, 128+80), "imports", len(IMPORTS))
+    (output/target).write_bytes(image)
+    print(target, len(image), "mapped", p01.uint(image, 128+80), "imports", len(IMPORTS))
     return image, symbols
 
 

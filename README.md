@@ -2,21 +2,21 @@
 
 An independent investigation into running Apple CarPlay on the Continental Uconnect VP2 in a 2017 Citroën Jumper. The only target is firmware **13.00.80.01**. The goal is to use Maps or Waze with the phone locked, control the session by touch, handle navigation prompts and calls, and return safely to the factory interface.
 
-**P02B · Adapter first.** We have a native Windows CE replay prototype and a PC USB probe. No live CarPlay session or vehicle launch has been verified. Do not put project files on a vehicle USB drive.
+**P02C · Native wired CarPlay through the original USB port.** The target uses the existing VP2 hardware and an iPhone cable. Carlinkit and AutoKit development is paused. Preserve [P02B](research/P02B-results.md) as a contingency only if direct operation proves technically impossible.
 
-The fastest candidate is a Carlinkit **CPC200-CCPA** receiver with a compatible host client. We would prefer a verified, non-persistent AutoKit build. The 2019 ARM package includes a registry-dependent driver setup, so we are testing the reusable Santa Fe code while looking for an approved VP2 bulk interface. The adapter can be the final solution.
+**Offline prototype only.** No iPhone session, driver installation or vehicle launch has been demonstrated. Keep project files off vehicle USB drives. [P02C evidence, source revisions, build commands and hardware limits](research/P02C-results.md).
 
 | Area | Current evidence |
 |---|---|
-| VP2 Diagnostic Tool v0.1 | Standalone .NET Compact Framework 3.5 EXE builds locally. Eight report pages and a touch and graphics pattern were rendered with simulated inputs on Windows. |
-| Native replay | A standalone ARM CE 6.0 PE decodes six synthetic 800 × 480 frames. RGB565 output matched the host in ARM926 emulation. CE calls were simulated. |
-| USB | The factory configuration has no explicit Carlinkit binding for the two candidate IDs. PC descriptor and bulk simulations passed. A physical test and an authorized VP2 bulk client are still missing. |
-| Video and audio | Santa Fe and CIC each matched FFmpeg on 360 pictures. Audio framing only. Hardware throughput, audio playback and microphone routing are unknown. |
-| Direct iPhone path | Deferred. No evidence that factory iPod authentication grants CarPlay receiver rights. |
+| Factory USB | Apple audio, HID and storage bindings. No confirmed access to both usbmux and CDC-NCM. The RealVNC source profile is limited to descriptors. Building its DLLs requires the CE 6 ARMV4I Platform Builder environment. |
+| Apple authentication | The iPod service imports all four ICI operations. Factory settings associate ICI1 with entIPodDRM. The software mentions a v2 chip. Physical revision and CarPlay authorization remain unknown. |
+| NBT components | Eight ARMv4T objects compiled. Windows simulations covered USB transfers, usbmux, lockdown messages, iAP2 navigation and NCM framing. A complete receiver still needs CE integration and authorized pairing. |
+| Screen and touch | The standalone ARM replay combines NBT conversion, the Hyundai decoder, the Enhance-style viewport and a local xcertplay touch report. Six synthetic frames matched the earlier RGB565 checksum in emulation. |
+| Vehicle | OEM focus, recovery, USB ownership, decoder throughput, audio, calls and microphone remain untested. |
 
 ## Try the host checks
 
-For the current work see [P02B results, build commands and test limits](research/P02B-results.md), [third-party notices](NOTICE-P02B.md) and the [future bench procedure](docs/P02B-bench.md). The most useful contribution is documentation of an existing, authorized WinCE USB bulk interface that requires no registration or registry changes.
+For the direct build use the [P02C reproduction steps](research/P02C-results.md#reproduction). The earlier [diagnostic](docs/diagnostic.md) also runs on mock data.
 
 On Windows x64 with Python 3.11+ and the .NET Framework 3.5 feature already available, run this from the repository root. No firmware or hardware is needed.
 
@@ -28,10 +28,10 @@ Inspect the simulated pages in `local/p02/mock-0.png` through `mock-7.png` and `
 
 ## Help with the research
 
-Useful contributions include reproducible host tests, documentation of authorized CE interfaces, and evidence about available video formats or USB client support. Read [CONTRIBUTING](CONTRIBUTING.md) before posting. Keep firmware, vendor libraries, device identities and private logs off GitHub.
+Useful contributions include reproducible host tests, documentation of CE USB configuration selection, and OEM evidence for the factory Apple authentication interface. Read [CONTRIBUTING](CONTRIBUTING.md) before posting. Keep firmware, vendor libraries, device identities and private logs off GitHub.
 
 - [P02 results and source review](research/P02-results.md) · [Module boundaries](docs/architecture.md)
 - [P01 baseline in Polish](research/P01-results.md) · [Roadmap](ROADMAP.md) · [Known issues](KNOWN_ISSUES.md)
 - [Test log](TESTLOG.md) · [Development log](DEVLOG.md) · [Changes](CHANGELOG.md)
 
-This project has no affiliation with Apple, Continental or Stellantis. No project-wide license has been selected. Public visibility alone does not grant a general reuse license.
+This project has no affiliation with Apple, Continental or Stellantis. The [direct module](src/Direct/COPYING) uses GPLv3. See [component terms](research/P02C-results.md#sources-and-terms) and [Hyundai notices](NOTICE-P02B.md). No project-wide license has been selected. Public visibility alone does not grant a general reuse license.

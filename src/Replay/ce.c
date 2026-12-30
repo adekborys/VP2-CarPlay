@@ -1,7 +1,11 @@
 /* Synthetic, offline VP2 replay. No file, registry, driver, USB or audio access.
  * Uses the MIT Santa Fe window declarations and sample lifecycle, see NOTICE-P02B.md.
  */
+#ifdef VP2_DIRECT
+#include "direct.h"
+#else
 #include "pipeline.h"
+#endif
 
 extern const u8 fixture[], fixture_end[];
 HMODULE GetModuleHandleW(LPCWSTR);
@@ -133,7 +137,11 @@ int entry(void) {
         }
         Sleep(2);
     }
+#ifdef VP2_DIRECT
+    if (dragging) release_contact();
+#else
     if (dragging) cp_touch((u8 *)session.tx, TOUCH_UP, session.tx[5], session.tx[6]);
+#endif
     DestroyWindow(window);
     return failed ? 4 : 0;
 }

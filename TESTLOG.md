@@ -1,4 +1,12 @@
 # Dziennik testów
+## 2026-12-30 — P02C
+
+- S1. ZIP 13.00.80.01 zweryfikowany. Trzy przypisania VID 05AC, ICI1 przypisany do entIPodDRM, ślady obsługi v2. Rewizja fizyczna nieznana.
+- H1, PASS. Osiem obiektów NBT ARMv4T i filtr C++98. Testy Windows objęły symulowane USB, 4002 długości dla dwóch rozmiarów pakietów łącznie, sekwencje TCP, odpowiedzi lockdown, 1028 podziałów NTB16, 95 kontroli nawigacji iAP2, plist oraz 20 000 konwersji Annex B. Poprawiono obsługę zegara i podmiany pliku w próbie Windows.
+- E1, PASS. ARM926, symulowane CE/GDI. VP2DirectReplay.exe 93 696 B. Trzy scenariusze po sześć klatek RGB565 43d31801, limit czasu po jednej klatce, lokalne raporty HID i zwolnienie przy utracie fokusu. Regresja P02B przeszła cztery scenariusze.
+- B1. Przygotowanie źródeł CEUSBKWrapper przeszło. Kompilacja DLL zablokowana przed build.exe przez brak środowiska Platform Builder CE 6.0 ARMV4I i USB DDK.
+- HW. PnP nie wykazał urządzeń USB Apple. Bez fizycznego iPhone’a, uwierzytelniania, instalacji i testów VP2. [Reprodukcja](research/P02C-results.md#reproduction).
+
 ## 2026-12-30 — P02B, USB
 
 - S2, PASS. `.\local\py\python.exe -B tools/p02b_bindings.py` odczytał z zatwierdzonego ZIP 90 112 i 487 424 bajty po dekompresji. W boot.hv brak przypisań DLL w USB LoadClients. W default.hv 33 przypisania, siedem niezależnych od VID, jedno całkowicie ogólne (MTP). Zero jawnych wpisów VID 0x1314 lub klasy 255.
