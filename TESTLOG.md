@@ -1,4 +1,10 @@
 # Dziennik testów
+## 2026-12-30 — P02B, USB
+
+- S2, PASS. `.\local\py\python.exe -B tools/p02b_bindings.py` odczytał z zatwierdzonego ZIP 90 112 i 487 424 bajty po dekompresji. W boot.hv brak przypisań DLL w USB LoadClients. W default.hv 33 przypisania, siedem niezależnych od VID, jedno całkowicie ogólne (MTP). Zero jawnych wpisów VID 0x1314 lub klasy 255.
+- H4, PASS. `.\local\py\python.exe -B tools/p02b_usb.py` sprawdził deskryptory, zwolnienie zasobów po sukcesie i błędzie, brak zajmowania interfejsu i transferów bulk w trybie odczytu. Symulacja aktywna przeszła z fragmentacją, Open i trzema heartbeat. Odrzucono endpoint zero i niejednoznaczne pary. Połączenie `--descriptors-pc --verified-ccpa-pc` odrzucone przed dostępem do USB (oczekiwany kod 2).
+- HW, zablokowane. Ponowna enumeracja PnP wykazała zero pasujących urządzeń. Lokalny Python nie ma PyUSB. [Procedura stanowiskowa](docs/P02B-bench.md). Nie uruchamiano niczego na VP2.
+
 ## 2026-12-29 — P02B
 
 Baza `7eb9e660f9e23368b2c3e075375bdcfb871e5771`, kod z commitu P02B. Windows x64, CPython 3.12.10, Zig 0.13.0, FFmpeg 7.1, devkitARM GCC 16.1.0, Unicorn 2.1.4. Wyłącznie inwentarz 13.00.80.01. [Reprodukcja, błędy i szczegółowe pomiary](research/P02B-results.md). Wyniki lokalne w `local/p02b/`.

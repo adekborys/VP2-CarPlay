@@ -1,4 +1,7 @@
 # Dziennik prac
+## 2026-12-30 — P02B, fabryczna konfiguracja USB
+Zweryfikowano w pamięci dwa pliki konfiguracyjne obrazu 13.00.80.01. W gałęzi USB znaleziono ogólne przypisanie do MTP i brak jawnego przypisania obu identyfikatorów Carlinkit. Dodano tryb odczytu deskryptorów na PC bez zajmowania interfejsu i wysyłania poleceń AutoKit. [Analiza i reprodukcja](research/P02B-results.md#factory-usb-bindings-checked-on-30-december-2026). Bez montowania rejestru i uruchamiania kodu producenta.
+
 ## 2026-12-29 — P02B
 Priorytetem jest najszybsza droga do prawdziwego CarPlay. Wybrano CPC200-CCPA do próby na PC. AutoKit ARM z 2019 r. ma zgodne importy głównej aplikacji, lecz dostarczona konfiguracja USB wymaga rejestracji. Nie uruchamiano pakietu. Autorzy Santa Fe udostępnili protokół i dekoder, bez natywnego klienta Jungo. Wykorzystano ich przenośny kod C oraz wzorzec PE z Grandeur do kompilacji samodzielnego odtwarzacza syntetycznego. Dodano osobną próbę USB na PC. [Wyniki i polecenia](research/P02B-results.md) · [Pochodzenie](NOTICE-P02B.md).
 

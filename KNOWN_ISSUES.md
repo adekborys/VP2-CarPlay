@@ -1,4 +1,5 @@
 # Otwarte problemy
+- P02B. W fabrycznym USB LoadClients nie ma jawnego wpisu VID 0x1314 ani klasy 255. Ogólne przypisanie MTP nie potwierdza obsługi dowolnych transferów bulk. Konfiguracja po starcie VP2 pozostaje nieznana. Nie zastępować sterownika i nie importować BOX.REG.
 - P02B. AutoKit 2019 dla CE 6.0 ARMV4I pasuje do części interfejsów VP2. Nie potwierdzono trybu pracy bez rejestracji sterownika, zapisu rejestru i zależności dynamicznych. Nie uruchamiać go na radiu. Wersje 2021/2022 nie zostały zweryfikowane binarnie.
 - CPC200-CCPA to kandydat do testu PC. Brakuje fizycznego odbiornika, potwierdzonej rewizji, budżetu portu i dostępnego klienta WinCE bulk. Nie ustalono bezpiecznego współdzielenia gniazda z nośnikiem startowym.
 - VP2Replay.exe przetwarza tylko własny syntetyczny strumień. Brak rzeczywistego USB, wyjścia audio i mikrofonu. Przed obsługą danych zewnętrznych trzeba wydzielić dekodowanie poza pętlę UI, zweryfikować dane wejściowe, obsługę przerw i anulowanie. Emulacja nie dowodzi działania loadera, GDI ani osiągnięcia 30 fps na VP2.

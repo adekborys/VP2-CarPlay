@@ -10,7 +10,7 @@ The fastest candidate is a Carlinkit **CPC200-CCPA** receiver with a compatible 
 |---|---|
 | VP2 Diagnostic Tool v0.1 | Standalone .NET Compact Framework 3.5 EXE builds locally. Eight report pages and a touch and graphics pattern were rendered with simulated inputs on Windows. |
 | Native replay | A standalone ARM CE 6.0 PE decodes six synthetic 800 × 480 frames. RGB565 output matched the host in ARM926 emulation. CE calls were simulated. |
-| USB | Simulated PC bulk transfers passed. No physical adapter test or authorized VP2 bulk client yet. |
+| USB | The factory configuration has no explicit Carlinkit binding for the two candidate IDs. PC descriptor and bulk simulations passed. A physical test and an authorized VP2 bulk client are still missing. |
 | Video and audio | Santa Fe and CIC each matched FFmpeg on 360 pictures. Audio framing only. Hardware throughput, audio playback and microphone routing are unknown. |
 | Direct iPhone path | Deferred. No evidence that factory iPod authentication grants CarPlay receiver rights. |
 

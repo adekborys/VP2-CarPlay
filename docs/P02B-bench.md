@@ -6,14 +6,21 @@
 
 1. Choose a returnable **Carlinkit CPC200-CCPA AutoKit** receiver for aftermarket Android head units. Ask for the hardware and software revision. The closest published Santa Fe observation used dongle software 2025.10.15. Do not flash a device to match it. A wired-to-wireless converter intended for an existing CarPlay radio cannot provide the missing receiver.
 2. Use a bench PC, an appropriate power supply, a known data cable and an inline current meter. Start without a phone. Record VID, PID, active configuration, interface class, bulk directions, maximum packet size and power demand. Record no serial numbers. IDs alone cannot identify a revision. Stop for unstable power or if a driver replacement would be needed.
-3. On the PC only, use the existing authorized USB backend. The default command runs a simulation. The second command is optional for a physically verified CCPA with a working PyUSB/libusb environment. Use a regular Python environment with PyUSB already available. No driver installation, resetting or detaching a kernel driver.
+3. On the PC only, use an existing authorized USB backend. The default command runs a simulation with the local build prerequisites. For a physically verified CCPA use a Python environment with PyUSB and libusb already available. Run the second command separately to inspect the active configuration. It requires no project toolchain or interface claim. Stop if the device is ambiguous, the configuration is inaccessible or the vendor-specific bulk pair is missing. The raw power field is a descriptor value. Measure actual current separately. No driver installation, resetting or detaching a kernel driver.
 
 ```powershell
 python tools/p02b_usb.py
+python tools/p02b_usb.py --descriptors-pc
+```
+
+Only after reviewing the descriptors, optionally run the active probe on that same verified bench device with the build prerequisites available.
+
+```powershell
 python tools/p02b_usb.py --verified-ccpa-pc
 ```
 
-The optional mode sends only Open and heartbeats over eight seconds, discards payloads, reports counts, releases the interface and disposes resources. It skips the Santa Fe file transfers, Wi-Fi, pairing and other settings. A timeout does not prove incompatibility. Unplug after the command returns. Never direct this probe at the radio.
+The active mode sends only Open and heartbeats over eight seconds, discards payloads, reports counts, releases the interface and disposes resources. It skips the Santa Fe file transfers, Wi-Fi, pairing and other settings. A timeout does not prove incompatibility. Unplug after the command returns. Never direct this probe at the radio.
+
 4. In a separate PC session, validate **actual CarPlay** using an authorized, compatible full client. Check the phone locks while the projected map stays interactive. Distinguish Android Auto and mirror modes. Confirm gestures, prompts over music, microphone, Siri, calls, reconnect, and phone charging load. Do not post USB captures. A reply to Open alone is insufficient.
 
 ## Conditions before any VP2 execution

@@ -43,6 +43,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ## Local comparisons and references
 
+- The optional offline binding check reads [KodaSec/wince-decompr](https://github.com/KodaSec/wince-decompr/tree/d08163aeda0dec22dbcc363dabf80606413d119c), MIT, Copyright (c) 2020 Artificial, and `tools/hive.py` from the MIT Santa Fe tree credited above. Both Python sources stay in the local checkouts. The P01 reader uses the local Enhance FRG parser. No external parser code or hive contents are distributed here.
+
 - [CIC](https://github.com/wdijahah/bmw-cic-mmi/tree/0c9c3b160d7c8b5ddc32083ad2b8d2b08844048f), CPL-CIC_Plugin contributors. The separate local comparator links the GPLv3 `com/c64avc` C sources. See its LICENSE and root NOTICE. No BMW code is linked into the CE replay. No DSP loader or images are used.
 - [Enhance](https://github.com/moppeeer/enhance-uconnect-5/tree/71313886697011e7e798bfbb3edc43f553097cda), original material AGPL-3.0-only with separate notices. [NBT](https://github.com/valinet/nbt-aacp/tree/f623ed305e539487b89e45d9303f68cb08422cdd), PolyForm Noncommercial 1.0.0 with GPLv3 exceptions including `src/carplay`. Both are design references. No source imported.
 - [AutoKitMIPS-LAN2100](https://github.com/debeliakvitalii-ux/AutoKitMIPS-LAN2100/tree/de43a7f64f2f0bce3b536023558fbdea9c58d9e7) declares no project-wide open-source license. Only a separate local host check used its example. The narrow Windows test adapter here is original. No LAN2100 source or executable is distributed.

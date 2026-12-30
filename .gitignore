@@ -8,6 +8,7 @@ upstream/
 *.7z
 *.img
 *.reg
+*.hv
 *.wire
 *.h264
 *.yuv

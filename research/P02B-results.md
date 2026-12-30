@@ -56,6 +56,21 @@ The Santa Fe notes mention `1314:1520` or `1314:1521`. Only the first appears in
 
 The [historical libusb CE backend](https://android.googlesource.com/platform/external/libusb/+/97df42b3a1365bed017183594736334de888d290/libusb/os/wince_usb.c) dynamically requires the same family of Ukw functions. It still needs a compatible underlying provider. Neither a matching CE wrapper nor a supported generic application interface was found in the P01 inventory. Investigate OEM-supported access first. No private driver was installed or loaded.
 
+### Factory USB bindings checked on 30 December 2026
+
+[The offline reader](../tools/p02b_bindings.py) verifies the complete 13.00.80.01 ZIP hash, locates image 0019 in 4010102.FRG and walks its XIP file tables. It checks the source hashes of the local LZX decoder and Santa Fe hive parser before loading them. Only the boot and default hives are decompressed in memory. No hive is saved or mounted. The script counts DLL registrations under `Drivers\USB\LoadClients` only. The HID subtree has a separate branch with the same name.
+
+| Static input | Expanded bytes | DLL registrations | Vendor-independent | Fully generic |
+|---|---:|---:|---:|---:|
+| boot.hv | 90,112 | 0 | 0 | 0 |
+| default.hv | 487,424 | 33 | 7 | 1 |
+
+No first-level selector starts with vendor 4884 (hex 1314), including decimal pairs `4884_5408` and `4884_5409`. No device or interface selector explicitly specifies class 255. This is the class required by our conservative PC probe, pending actual descriptors. Neither hive contains case-insensitive UTF-16LE markers for CEUSBBOX, ceusbkwrapper, libBoxUSB, USB_Box or libusb.
+
+The sole fully generic DLL registration selects `MtpHostUsbCdd.dll`. P01 found `USBDeviceAttach`, `MHU_Read`, `MHU_Write` and `MHU_IOControl` exports there. The names do not document a raw bulk contract, prove that the driver accepts an adapter or show which device wins at runtime. Do not open an MTP stream as a Carlinkit transport or replace its binding. These are factory defaults. Provisioning and runtime registration could differ. Obtain a documented OEM application interface or a supported non-persistent receiver before a live VP2 trial.
+
+**PC preflight.** `--descriptors-pc` reads the active configuration through [PyUSB](https://github.com/pyusb/pyusb/blob/master/usb/core.py) and prints numeric descriptors only. It skips compilation, interface claims and application traffic. Descriptor reads may still issue standard USB control requests. The mock verified cleanup after both a valid and an empty configuration with zero bulk I/O. It rejected endpoint zero, missing and ambiguous pairs. The CLI rejected combining the two hardware modes. This host lacked PyUSB in its embedded interpreter and Windows reported zero connected candidate IDs. No physical transfer was attempted.
+
 ## Source review and adaptation
 
 All six local HEADs matched remote HEAD during P02B. [License texts and attribution](../NOTICE-P02B.md) cover the local dependencies and the changes made here.
@@ -104,11 +119,12 @@ These are single process wall times including file I/O and different conversions
 
 ## Reproduction
 
-Use a private checkout on Windows. [P01 `7](P01-results.md) gives the exact Python, Zig and FFmpeg paths, archive identity, Enhance and CIC checkouts. Generate `local/p01/inventory.json` with `tools/p01.py` using only the authorized 13.00.80.01 ZIP. [P02](../docs/diagnostic.md) describes the optional Unicorn setup with `tools/p02_arm.py --prepare --test`. Set `VP2_ARM` to the directory containing the devkitARM `bin` folder. Use clean local sources. For an empty upstream directory for the new projects run the following.
+Use a private checkout on Windows. [P01](P01-results.md) gives the exact Python, Zig and FFmpeg paths, archive identity, Enhance and CIC checkouts. Generate `local/p01/inventory.json` with `tools/p01.py` using only the authorized 13.00.80.01 ZIP. [P02](../docs/diagnostic.md) describes the optional Unicorn setup with `tools/p02_arm.py --prepare --test`. Set `VP2_ARM` to the directory containing the devkitARM `bin` folder. Use clean local sources. For an empty upstream directory for the new projects run the following.
 
 ```powershell
 $py = '.\local\py\python.exe'
 $repos = @{
+ 'KodaSec/wince-decompr' = 'd08163aeda0dec22dbcc363dabf80606413d119c'
  'cluth17/window-ce-mips-carplay-starter' = '6f0e70cb85fe35aa6162fbc992d2629c2f98cfee'
  'Suoliman/WindowsCE-car-mod' = 'fd9702c9453d69aafa13ae3b087ea8d6b9f07f53'
  'debeliakvitalii-ux/AutoKitMIPS-LAN2100' = 'de43a7f64f2f0bce3b536023558fbdea9c58d9e7'
@@ -120,6 +136,7 @@ foreach ($r in $repos.Keys) {
   git -C $d ls-remote origin HEAD
 }
 $env:VP2_ARM='C:/devkitPro/devkitARM'
+& $py -B tools/p02b_bindings.py
 & $py tools/p02b_usb.py
 & $py tools/p02b.py
 & $py tools/p02b_arm.py

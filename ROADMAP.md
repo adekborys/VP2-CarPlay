@@ -4,7 +4,8 @@
 - [x] P02 (host): [kompilacja CF, aplikacja diagnostyczna v0.1, kontrakty, analiza bibliotek i emulacja ARM926](research/P02-results.md).
 - [ ] P02 (natywne ABI): uzyskać potwierdzenie SDK CE 6.0 ARMV4I i akceptowanego formatu PE przed użyciem natywnych modułów na urządzeniu.
 - [x] P02B: [AutoKit ARM, port Santa Fe i Grandeur, porównanie dekoderów, emulacja ARM926 i symulacja USB](research/P02B-results.md).
-- [ ] P03a: test konkretnego CPC200-CCPA na PC, deskryptory, prąd, Open i aktywna sesja iOS. Zachować możliwość użycia zatwierdzonego AutoKit.
+- [x] P02B: statyczna weryfikacja fabrycznych przypisań USB w boot.hv i default.hv oraz symulacja odczytu deskryptorów bez zajmowania interfejsu.
+- [ ] P03a: test konkretnego CPC200-CCPA na PC. Najpierw [odczyt deskryptorów](docs/P02B-bench.md) i pomiar prądu, następnie osobno Open i aktywna sesja iOS. Zachować możliwość użycia zatwierdzonego AutoKit.
 - [ ] P03b: równolegle ustalić udokumentowany dostęp USB bulk na VP2 bez zapisów, dostępność portu podczas startu z nośnika, zgodę właściciela, jednorazowy start, wyjście i odzyskiwanie. Brak dostępu bulk blokuje oba warianty adaptera na radiu.
 - [ ] P04: po spełnieniu warunków sprawdzić diagnostykę i odtwarzanie syntetyczne na postoju. Zmierzyć RAM, dekodowanie, renderowanie i opóźnienie dotyku. Wrócić do akceleracji w razie potrzeby.
 - [ ] P05: podłączyć zatwierdzoną warstwę USB, negocjację sesji, obsługę rozłączenia, audio i mikrofon. Zweryfikować prawdziwe CarPlay z wygaszonym iPhone'em.
