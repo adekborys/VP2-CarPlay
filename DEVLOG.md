@@ -1,4 +1,7 @@
 # Dziennik prac
+## 2026-12-31 — P05C
+Zapisano wyniki właściciela z VP2 i blokadę Win32 50. [Prześledzono klasyczny iAP, HID, odczyt wersji i statusu ICI oraz tor audio](research/P05C-results.md). Rozszerzono podgląd CF i przygotowano natywny wariant ARM z ręcznym zapisem. Wybrano warunkowo B, z pierwszeństwem dla fabrycznego audio i autoryzowanej usługi Apple. Brak pozwolenia na start aplikacji w samochodzie. P05D nie rozpoczęto.
+
 ## 2026-12-31 — P05B
 Rozbudowano [UsbInspect](research/P05B-results.md) o obsługę EP0 i bulk, analizę konfiguracji, wybór alt NCM, anulowanie i ponowny skan. Połączono z kodem NBT w emulatorze ARM926. USBDeviceAttach nadal odmawia przejęcia. Bez instalacji, zmian OEM i aktywnej próby P05A.
 

@@ -1,5 +1,11 @@
 # P04 · Tryb USB iPhone’a i wybór konfiguracji
 
+## Aktualizacja P05C · 31.12.2026
+
+Citroën Jumper 2017, Continental Uconnect VP2 z TomTom, **13.00.80.01**, iPhone 15 Pro Max USB-C, iOS **27.2.1**. Właściciel potwierdził rozpoznanie jako iPod przez oryginalny port USB, muzykę, okładkę, wykonawcę, tytuł, czas odtwarzania, zmianę utworów z kierownicy, sterowanie z radia i słyszalne komunikaty Google Maps. Analogiczne funkcje działają przez Bluetooth. Obserwacje nie identyfikują protokołu iAP, aktywnej konfiguracji VP2, CDC-NCM ani uwierzytelniania CarPlay.
+
+[Windows P05A](../research/P05A-results.md) zakończył się na otwarciu MI_01 z Win32 50 dla 0 i 3. Nie wysłano MODE4. Nie powtarzać diagnostyki. Poniżej stan z wcześniejszych etapów.
+
 ## Pomiar właściciela · PASS
 
 Windows, fizyczny telefon, `.\local\p03\AppleHubPC.exe --apple-pc`. VID **05AC**, PID **12A8**, konfiguracja aktywna **4**, pierwsza Audio + HID **2**, wspólna usbmux + standardowe CDC-NCM **brak**. Jeden koncentrator, jedno urządzenie Apple odczytane, zero niekompletnych koncentratorów. Program wyliczył dla VP2 wartość **2**. Szczegóły uzupełnił właściciel w P05A.

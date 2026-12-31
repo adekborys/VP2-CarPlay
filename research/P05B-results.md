@@ -4,6 +4,10 @@
 
 **Gotowy do dalszej integracji w laboratorium. Wdrożenie na VP2 zablokowane.** W emulatorze ARM kod NBT wymienił ramki w obu kierunkach przez skompilowaną DLL i symulowane USBD. Brak próby USB na telefonie i radiu. Nie instalowano sterownika ani nie zmieniano konfiguracji systemu. Zakres kończy się na P05B.
 
+## Aktualizacja z P05C · 31.12.2026
+
+[P05A na rzeczywistym PC](P05A-results.md) zatrzymało się na CreateFileW z błędem 50 dla obu trybów współdzielenia, przed MODE4. Linux Live odłożony. [Fabryczny iPod na radiu działa](P05C-results.md). Nie zmienia to zakresu wcześniejszej emulacji ani statusu sterownika.
+
 ## Co zmierzono, a co zasymulowano
 
 [Pomiar właściciela](../docs/P04-USB.md) obejmuje iPhone 15 Pro Max USB-C, iOS 27.2.1, 05AC:12A8, bcdUSB 0210, bcdDevice 1602, EP0 64 B, BOS 70 B i cztery konfiguracje. Na PC aktywna 4, Audio + HID w 2. Mux FF/FE/02 w 3 i 4 ma OUT 04 / IN 85. Apple Ethernet FF/FD/01 w 4 ma alt 0 bez danych oraz alt 1 i 2 z OUT 05 / IN 86. Bulk 512 B. Bieżący alt nieznany. Brak standardowego CDC-NCM. BOS nie służy do wyboru pipe.

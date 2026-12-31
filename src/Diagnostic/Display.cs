@@ -88,6 +88,8 @@ namespace VP2
                 g.Clear(Navy);
 #if UKW_LAB
                 Text(g, "USB LAB ONLY", bold, Color.White, 9, 1);
+#elif P05C
+                Text(g, "P05C LAB / CF", bold, Color.White, 9, 1);
 #else
                 Text(g, "VP2 Diagnostic Tool v0.2", bold, Color.White, 9, 1);
 #endif

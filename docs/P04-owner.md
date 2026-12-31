@@ -1,5 +1,7 @@
 # P04 · Dodatkowy odczyt na komputerze
 
+**Archiwum. Pomiar zakończony, nie powtarzać.** [Aktualny wynik P05A](../research/P05A-results.md) i [decyzja P05C](../research/P05C-results.md).
+
 **Tylko Windows PC.** Podłącz jeden iPhone bezpośrednio przewodem danych. Odłącz inne urządzenia Apple, jeśli można to zrobić bezpiecznie. Nie zmieniaj ustawień telefonu, nie akceptuj nowego zaufania i nie zatrzymuj usług. W PowerShell w katalogu projektu uruchom jedno polecenie.
 
 ```powershell

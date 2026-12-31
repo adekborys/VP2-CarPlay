@@ -1,4 +1,12 @@
 # Dziennik testów
+## 2026-12-31 — P05C i uzupełnienie P05A
+
+- **Sprzęt OEM, relacja właściciela.** Citroën Jumper 2017, Continental Uconnect VP2 z TomTom, **13.00.80.01**, iPhone 15 Pro Max USB-C, iOS **27.2.1**. Właściciel potwierdził rozpoznanie jako iPod przez oryginalny port USB, muzykę, okładkę, wykonawcę, tytuł, czas odtwarzania, zmianę utworów z kierownicy, sterowanie z radia i słyszalne komunikaty Google Maps. Analogiczne funkcje działają przez Bluetooth. Obserwacje nie identyfikują protokołu iAP, aktywnej konfiguracji VP2, CDC-NCM ani uwierzytelniania CarPlay.
+- **PC, relacja właściciela, BLOKADA.** Windows, iPhone 15 Pro Max USB-C z iOS 27.2.1. Właściciel potwierdził wykrycie `05AC:12A8`, cztery konfiguracje, aktywną 4, WinUSB na MI_01, GUID `664be590-54bd-4964-8a8c-6cd1314f6dc2`, Apple Ethernet na Netaapl, Composite na usbccgp i INF Apple `oem16.inf`. `CreateFileW` zwróciło Win32 **50** zarówno wyłącznie (0), jak i ze współdzieleniem (3). Właściciel lokalnie zmienił 0 → 3 w `tools/P05A.cs` i zachował `tools/P05A.cs.bak`. Nie potwierdzono aktywnych filtrów Apple ani przyczyny błędu. **MODE4 nie wysłano**. Brak wyniku po zmianie trybu. Linux Live odłożony.
+- **Analiza statyczna.** [P05C](research/P05C-results.md) wiąże wywołania ARM z importami, rozgałęzieniami, szablonami lingo 4, ICI i waveOut. W pierwszym odczycie XIP skorygowano przeliczenie RVA nazw importów. Bez wykonania OEM.
+- **Kompilacja na Windows.** VP2ServicesP05C.exe 15 360 B, VP2Apple.exe 14 336 B. W pierwszym linkowaniu skoki Thumb prowadziły bezpośrednio do stubów ARM. Po oznaczeniu funkcji w asemblerze ponowna kompilacja i inspekcja wykazały przejścia stanów. [Polecenia i SHA](research/P05C-results.md#odtworzenie).
+- **Bez wykonania programów P05C.** Nie uruchamiano testów hosta, emulatora ani diagnostyki Windows i CE. Brak próby zapisu na pendrive, rzeczywistej sesji CarPlay i zweryfikowanego odzyskiwania.
+
 ## 2026-12-31 — P05B
 
 - PASS. `.\local\py\python.exe -B tools/p05b.py` z zestawem P04. PE32 0x1c2 CE 6.0, 9 838 B. Dwie kompilacje z identycznym SHA-256. [Wyniki i polecenie](research/P05B-results.md#kompilacja-i-wyniki).

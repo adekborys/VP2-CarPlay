@@ -12,7 +12,7 @@ Celem jest przewodowy CarPlay przez fabryczne USB VP2 z 13.00.80.01, bez dodatko
 
 - [x] P02C. Ustalić fabryczne przypisania Apple i ICI1, skompilować moduły NBT do obiektów ARM, sprawdzić symulacje oraz odtwarzanie obrazu i dotyk w ARM926. Przygotować źródła wariantu diagnostycznego RealVNC.
 - [x] P03, część offline. [Analiza IPDHID, IPDSvc i startu](research/P03-results.md), diagnostyka usług CF, odczyt USB na PC i wariant dla laboratorium CE, integracja NCM, lwIP, plist i dekodera w PE 0x1c2.
-- [ ] P03, pierwsza próba. Uzyskać potwierdzoną procedurę odzyskiwania i zgodę właściciela. Zmierzyć zachowanie fabrycznego iPoda oraz porównać deskryptory na PC. Równoczesna obserwacja usług na VP2 wymaga zwolnienia portu bez wyjmowania nośnika działającego programu.
+- [x] P03, obserwacje właściciela. Deskryptory PC w P04 i P05A, fabryczny iPod w P05C. Obserwacja równoczesna i odzyskiwanie pozostają wstrzymane.
 - [ ] P03a. Uzyskać dokumentację OEM dotyczącą USBCheckConfiguration, dostępu do EP0, wyboru konfiguracji i współdzielenia interfejsów. Sprawdzić usbmux i NCM w jednej konfiguracji, alternatywne ustawienie danych, rozłączenie i ponowną enumerację. Zbudować DLL w izolowanym CE 6.0 ARMV4I z DDK i zweryfikować ABI. Nie instalować na VP2.
 - [x] P03B, [część offline](research/P03B-results.md). Sprawdzić BetterTools, wybór konfiguracji 2, tablicę USBD, kolizje endpointów, TLS przez mux oraz TCP z RTSP przez NCM. Przygotować pakiet diagnostyczny.
 - [ ] P03B, sprzęt. Uzyskać oznaczenie płyty i potwierdzenie układu Apple od OEM, wersję protokołu oraz uprawnienia i zasady współdzielenia z IPDSvc. Przestrzegać [warunków próby](docs/P03B-proba.md).
@@ -23,10 +23,11 @@ Celem jest przewodowy CarPlay przez fabryczne USB VP2 z 13.00.80.01, bez dodatko
 
 ## P05 · fabryczne USB na 13.00.80.01
 
-- [x] P05A. [Ocena Windows i narzędzie właściciela](research/P05A-results.md). Historyczny WinUSB na MI_01. Aktywna próba wyłącznie decyzją właściciela, wynik nieznany.
+- [x] P05A. [Wynik właściciela](research/P05A-results.md). WinUSB na MI_01, Win32 50 przy obu otwarciach, bez MODE4. Nie powtarzać. Linux Live odłożony.
 - [x] P05B, [prototyp laboratoryjny](research/P05B-results.md). Skompilować transport WinCE ARM, sprawdzić EP0, bulk, CDC-NCM, odłączenie i ponowną enumerację oraz wymianę ramek z NBT w ARM926.
-- [ ] P05B, sprzęt. Ocenić wynik właściciela, nowe konfiguracje, Union, pary bulk i powrót do stanu bazowego. Przy blokadzie Windows ocenić izolowany Linux Live. Dla VP2 potwierdzić z OEM dostęp do EP0, właścicieli interfejsów i wybór po ponownej enumeracji mimo reguły 2.
-- [ ] P05C. Potwierdzić u OEM wersję i dozwolone funkcje fabrycznego układu Apple, współdzielenie z IPDSvc i uprawnienia dla iAP2 i AirPlay. Udokumentować decyzję o możliwości integracji bez ingerencji w usługi.
+- [ ] P05B, sprzęt. Z OEM potwierdzić dostęp do EP0, właścicieli i wybór po ponownej enumeracji mimo reguły 2. Nadal brak pomiaru nowej konfiguracji, Union, par bulk i powrotu.
+- [x] P05C. [Analiza fabrycznej obsługi Apple](research/P05C-results.md), rozpoznane lingo 4, tor ICI i audio. [Diagnostyka ARM i CF](docs/P05C-diagnostic.md) zbudowana lokalnie. Wybrano warunkowo B.
+- [ ] Warunek przejścia po P05C. Uzyskać od OEM wersję i protokół ACP, dozwoloną usługę dla iAP2 i AirPlay, zasady współpracy z IPDSvc oraz dostęp do USB i źródła audio. Bez nich integracja i uruchomienie na VP2 pozostają zablokowane.
 - [ ] P05D. Udokumentować i przećwiczyć na izolowanym stanowisku odzyskiwanie, wyjście, zwolnienie portu i jednorazowy start z RAM. Dopiero po zgodzie właściciela i potwierdzeniu odzyskiwania sprawdzić na postoju HMI, kamerę, pamięć, opóźnienia i dekodowanie.
 - [ ] P06. Zweryfikować przewodowy CarPlay z zablokowanym iPhone’em, Mapami lub Waze, dotykiem, komunikatami nawigacji, rozmowami i mikrofonem. Sprawdzić odłączenie kabla oraz powrót do OEM.
 

@@ -2,9 +2,15 @@
 
 30.12.2026 · baza `da0ff4623fa4a93e2fb54eb03cc9e5c22b580771` · Citroën Jumper 2017, Continental Uconnect VP2 **13.00.80.01**, fabryczne USB, bez adaptera.
 
-**Windows · warunkowo możliwe. Próba aktywna · niewykonana.** W historii tego PC interfejs usbmux ma sterownik WinUSB. Podczas kontroli nie było podłączonego urządzenia Apple. Nie potwierdzono uprawnień bieżącego użytkownika do EP0, przepuszczenia żądania przez filtry ani wyniku na iOS 27.2.1. Próbę wykonuje wyłącznie właściciel na PC. Wynik nie rozstrzyga uprawnień ani wyboru konfiguracji na VP2.
+**Windows · próba zakończona przed dostępem do EP0.** Wynik nie rozstrzyga uprawnień ani wyboru konfiguracji na VP2.
 
-## Jedno polecenie właściciela
+## Wynik właściciela · 31.12.2026 · BLOKADA przy otwieraniu
+
+Windows, iPhone 15 Pro Max USB-C z iOS 27.2.1. Właściciel potwierdził wykrycie `05AC:12A8`, cztery konfiguracje, aktywną 4, WinUSB na MI_01, GUID `664be590-54bd-4964-8a8c-6cd1314f6dc2`, Apple Ethernet na Netaapl, Composite na usbccgp i INF Apple `oem16.inf`. `CreateFileW` zwróciło Win32 **50** zarówno wyłącznie (0), jak i ze współdzieleniem (3). Właściciel lokalnie zmienił 0 → 3 w `tools/P05A.cs` i zachował `tools/P05A.cs.bak`. Nie potwierdzono aktywnych filtrów Apple ani przyczyny błędu. **MODE4 nie wysłano**. Brak wyniku po zmianie trybu. Linux Live odłożony.
+
+**Próba zamknięta. Nie powtarzać.** Poniższe polecenia i pierwotna ocena z 30.12 opisują stan sprzed pomiaru. Obecność wpisu w INF nie potwierdza działania filtra. Konfiguracja 4 nie wskazuje trybu 4.
+
+## Archiwalna procedura właściciela
 
 1. Przeczytaj poniższe ryzyko i procedurę powrotu. Użyj lokalnej konsoli Windows PowerShell 5.1 z .NET Framework 4.8, zwykłego konta, sprawdzonej kopii repozytorium i istniejącego sterownika Apple. Wymagane są dozwolone lokalne skrypty, Add-Type i odczyt PnP. Nie obniżaj zabezpieczeń.
 2. Podłącz bezpośrednio przewodem danych tylko [zmierzony iPhone 15 Pro Max USB-C](../docs/P04-USB.md). Zakończ zwykłe transfery. Bez synchronizacji, importu zdjęć, kopii zapasowej, udostępniania sieci i konkurencyjnego klienta USB. Jeśli nie możesz potwierdzić bezczynności, pojawia się prośba o zaufanie lub wymagana jest ingerencja w usługę albo sterownik, przerwij. Nie odłączaj telefonu w trakcie pomiaru.

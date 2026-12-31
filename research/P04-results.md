@@ -8,6 +8,8 @@
 - [PC-only command and separate conditional active procedure](../docs/P04-owner.md)
 - [Session design, tested boundaries and authorization contract](../docs/P04-session.md)
 
+**31 December 2026 update.** The [owner has since confirmed factory USB iPod playback and controls](P05C-results.md). [P05A](P05A-results.md) stopped before the mode request. The table below records the original P04 scope.
+
 ## Results
 
 | Environment | Status | Observation |

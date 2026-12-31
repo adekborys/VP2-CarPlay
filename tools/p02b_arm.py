@@ -29,15 +29,15 @@ def align(n, size):
     return (n + size - 1) & -size
 
 
-def pe(code, data, symbols, machine=0x1c0):
+def pe(code, data, symbols, machine=0x1c0, imports=IMPORTS):
     # IAT and lookup table precede the descriptors, as in Grandeur's tools/mkpe.py.
     rw = symbols["IAT"] - BASE
-    n = len(IMPORTS)
+    n = len(imports)
     ilt = rw + (n + 1)*4
     desc = ilt + (n + 1)*4
     hint = bytearray()
     offsets = []
-    for name in IMPORTS:
+    for name in imports:
         offsets.append(desc + 40 + len(hint))
         hint += b"\0\0" + name.encode() + b"\0"
         if len(hint) & 1:
@@ -70,7 +70,8 @@ def pe(code, data, symbols, machine=0x1c0):
 
 
 def build(*, output=OUT, fixture=None, includes=lab.INCLUDES, sources=lab.SHARED,
-          target="VP2Replay.exe", thumb_source=None):
+          target="VP2Replay.exe", thumb_source=None, thumb_symbol="bp_decode",
+          imports=IMPORTS, entry_source=lab.SRC/"ce.c"):
     def run(*args):
         subprocess.run(args, cwd=output, check=True)
 
@@ -79,16 +80,22 @@ def build(*, output=OUT, fixture=None, includes=lab.INCLUDES, sources=lab.SHARED
     output.mkdir(parents=True, exist_ok=True)
     inv = json.loads((lab.ROOT/"local/p01/inventory.json").read_text("utf8"))
     core = next(m for r in inv["xip"] for k,m in r["modules"].items() if k.lower()=="coredll.dll")
-    if inv["sha256"] != p01.SHA or set(IMPORTS) - set(core["exports"].values()):
-        raise ValueError("Review VP2 image / CoreDLL mismatch")
+    missing = set(imports) - set(core["exports"].values())
+    if inv["sha256"] != p01.SHA or missing:
+        raise ValueError(f"Review VP2 image / CoreDLL mismatch: {missing}")
     # Embed only our own synthetic fixture. No external media path in the application.
     if fixture is None:
         fixture = "arm.wire"
         lab.fixtures("arm", "testsrc2=s=800x480:r=30", 1, "-crf 24", 6)
-    asm = ['.section .rodata', '.global fixture, fixture_end', 'fixture:',
-           f'.incbin "{fixture}"', 'fixture_end:', '.text', '.arm']
-    for i, name in enumerate(IMPORTS):
-        asm += [".global "+name, name+":", f"ldr ip, =IAT+{4*i}", "ldr ip, [ip]", "bx ip"]
+    asm = []
+    if fixture:
+        asm += ['.section .rodata', '.global fixture, fixture_end', 'fixture:',
+                f'.incbin "{fixture}"', 'fixture_end:']
+    asm += ['.text', '.arm']
+    for i, name in enumerate(imports):
+        # Mark ARM veneers as functions so Thumb callers get interworking stubs.
+        asm += [".global "+name, ".type "+name+", %function", name+":",
+                f"ldr ip, =IAT+{4*i}", "ldr ip, [ip]", "bx ip"]
     (output/"imports.S").write_text("\n".join(asm)+"\n", "ascii")
     (output/"link.ld").write_text("""
 ENTRY(entry)
@@ -114,7 +121,7 @@ SECTIONS {
         run(tool("gcc"), *flags, "-mthumb", "-c", thumb_source, "-o", "thumb.o")
         extra = ["thumb.o", "-Wl,--gc-sections"]
     run(tool("gcc"), *flags, "-marm", "-Wl,-T,link.ld", *sources, *extra,
-            lab.SRC/"ce.c", "imports.S", "-lgcc", "-o", "replay.elf")
+            entry_source, "imports.S", "-lgcc", "-o", "replay.elf")
     for section in ("text", "data"):
         run(tool("objcopy"), "-O", "binary", "-j", "."+section, "replay.elf", section+".bin")
     lines = subprocess.check_output([tool("nm"), "replay.elf"], cwd=output, text=True)
@@ -124,16 +131,16 @@ SECTIONS {
         table = subprocess.check_output([tool("readelf"), "-Ws", "replay.elf"], cwd=output, text=True)
         states = {f[-1]: int(f[1], 16) & 1 for line in table.splitlines()
                   if len(f := line.split()) == 8 and f[3] == "FUNC"}
-        if states.get("entry") != 0 or states.get("bp_decode") != 1:
+        if states.get("entry") != 0 or states.get(thumb_symbol) != 1:
             raise ValueError("No ARM to Thumb interworking payload")
         machine = 0x1c2
-    image = pe((output/"text.bin").read_bytes(), (output/"data.bin").read_bytes(), symbols, machine)
+    image = pe((output/"text.bin").read_bytes(), (output/"data.bin").read_bytes(), symbols, machine, imports)
     info = p01.pe(image)
     if (info["machine"], info["subsystem"], info["target"], info["imports"]) != (
-            hex(machine), 9, "6.0", {"COREDLL.dll": IMPORTS}):
+            hex(machine), 9, "6.0", {"COREDLL.dll": imports}):
         raise ValueError(info)
     (output/target).write_bytes(image)
-    print(target, len(image), "mapped", p01.uint(image, 128+80), "imports", len(IMPORTS))
+    print(target, len(image), "mapped", p01.uint(image, 128+80), "imports", len(imports))
     return image, symbols
 
 

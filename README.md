@@ -4,15 +4,17 @@ An independent investigation into running Apple CarPlay on the Continental Uconn
 
 **P02C · Native wired CarPlay through the original USB port.** The target uses the existing VP2 hardware and an iPhone cable. Carlinkit and AutoKit development is paused. Preserve [P02B](research/P02B-results.md) as a contingency only if direct operation proves technically impossible.
 
-**P04 · Offline prototype only.** The owner's phone exposed no configuration with both usbmux and standard CDC-NCM. The next question is whether VP2 can request mode 4 and select the newly advertised configuration without displacing a factory service. Keep project files off vehicle USB drives. [Results and builds](research/P04-results.md) · [USB evidence](docs/P04-USB.md) · [PC-only instructions in Polish](docs/P04-owner.md).
+**[P05C · Factory Apple integration](research/P05C-results.md).** The owner confirmed stock USB iPod operation. The firmware implements classic iAP commands over HID. Live iAP2 and authorized CarPlay remain unverified. The preferred path combines an OEM-authorized Apple service and audio routing with [P05B's laboratory USB transport](research/P05B-results.md) and the existing NBT work. It requires explicit OEM support for both authentication and USB ownership.
+
+**No vehicle deployment.** Keep the [ARM and CF diagnostics](docs/P05C-diagnostic.md) off vehicle media. The [Windows attempt](research/P05A-results.md) stopped with error 50 before MODE4. Do not repeat it. Linux Live is deferred.
 
 | Area | Current evidence |
 |---|---|
 | Factory USB | Stock requests 2, Audio + HID on the measured phone. Windows selected 4, mux and Apple Ethernet. A non-claiming GNU USB callback DLL passed synthetic ARM926 checks. Actual VP2 selection, ownership and RealVNC build remain open. |
-| Apple authentication | The iPod service imports all four ICI operations. Factory settings associate ICI1 with entIPodDRM. The software mentions a v2 chip. Physical revision and CarPlay authorization remain unknown. |
+| Apple authentication | IPDSvc calls ICI operations through IPDACPAPI. The driver has separate register read and write paths. Version comparisons include 3 and 5. Actual silicon, protocol, permissions and a passive version query remain unknown. |
 | NBT components | The [integrated fixture](docs/P04-session.md) connects TLS over mux, lockdown, iAP2 SYN, simulated authorization, NCM, IPv6 TCP and RTSP to screen data and HID. No live trust or authentication. |
 | Screen and audio | 600 generated frames plus six after reconnect on Windows, NBT prompt ducking, call mute and synthetic mic packetization. The ARM replay remains separate. |
-| Vehicle | Owner confirmed Bluetooth playback and track changes. USB music, projection, recovery and hardware performance remain untested. |
+| Vehicle | Stock USB and Bluetooth playback, metadata, artwork, steering wheel and radio controls, and audible Google Maps prompts confirmed by the owner. No project application, projection or recovery trial on VP2. |
 
 ## Try the host checks
 

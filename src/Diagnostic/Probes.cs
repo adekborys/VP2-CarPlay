@@ -34,6 +34,9 @@ namespace VP2
         internal static readonly string[] Titles = {
             "System", "System libraries", "Graphics API", "USB", "Audio",
             "DSP", "DirectShow / video", "Apple accessory", "Device Manager"
+#if P05C
+            , "Apple media", "Connection evidence"
+#endif
 #if UKW_LAB
             , "USB lab only"
 #endif
@@ -48,6 +51,10 @@ namespace VP2
             new string[] { "quartz.dll", "mp4parser.dll", "entVideoAppCE.dll", "adeaacdecoder.dll", "adesbcdmo.dll" },
             new string[] { "IPDACPAPI.dll", "ENTIPODDRM.dll", "IPDSVC.dll", "IPDApi.dll", "IPDHID.dll" },
             new string[] { "IPD1:", "ICI1:", "IHD*", "HID*", "UKW0:" }
+#if P05C
+            , new string[] { "IHDAPI.dll", "MediaCore.dll", "entAudioSDK_API.dll", "HFPSvc.dll", "entMediaApp.dll" }
+            , new string[] { "IHD* registration", "iPhone link", "USB config / alt", "USB transport", "ACP version / status" }
+#endif
 #if UKW_LAB
             , new string[] { "Stock model", "Active value", "Active offers", "Mux + NCM", "Interfaces" }
 #endif
@@ -134,6 +141,10 @@ namespace VP2
                 string name = Label(page, i);
                 try
                 {
+#if P05C
+                    if (page == 10) results[i] = i == 0 ? Device("IHD*") : "unknown";
+                    else
+#endif
                     if (page == 8) results[i] = Device(name);
                     else if (page == 0) results[i] = SystemValue(i);
                     else if (page == 2)
