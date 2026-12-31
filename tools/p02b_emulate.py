@@ -12,7 +12,8 @@ from unicorn.arm_const import (UC_CPU_ARM_926, UC_ARM_REG_PC, UC_ARM_REG_SP, UC_
                                 UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2, UC_ARM_REG_R3)
 
 
-def emulate(image, symbols, width, height, stop, direct=False):
+def load_arm926(image, symbols, imports):
+    """Map a locally built two-section PE and route imports to test hooks."""
     cpu = Uc(UC_ARCH_ARM, UC_MODE_ARM)
     cpu.ctl_set_cpu_model(UC_CPU_ARM_926)
     base, stubs, stack = arm.BASE, 0x2000000, 0x3000000
@@ -26,8 +27,13 @@ def emulate(image, symbols, width, height, stop, direct=False):
     cpu.mem_map(stack, 262144)
     cpu.reg_write(UC_ARM_REG_SP, stack+262144-16)
     cpu.reg_write(UC_ARM_REG_LR, stubs+4092)
-    for i in range(len(arm.IMPORTS)):
+    for i in range(len(imports)):
         cpu.mem_write(symbols["IAT"]+4*i, struct.pack("<I", stubs+i*4))
+    return cpu, base, stubs, reg
+
+
+def emulate(image, symbols, width, height, stop, direct=False):
+    cpu, base, stubs, reg = load_arm926(image, symbols, arm.IMPORTS)
 
     def words(addr, count):
         return struct.unpack("<"+"I"*count, cpu.mem_read(addr, count*4))

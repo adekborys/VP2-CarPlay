@@ -27,8 +27,10 @@ Celem jest przewodowy CarPlay przez fabryczne USB VP2 z 13.00.80.01, bez dodatko
 - [x] P05B, [prototyp laboratoryjny](research/P05B-results.md). Skompilować transport WinCE ARM, sprawdzić EP0, bulk, CDC-NCM, odłączenie i ponowną enumerację oraz wymianę ramek z NBT w ARM926.
 - [ ] P05B, sprzęt. Z OEM potwierdzić dostęp do EP0, właścicieli i wybór po ponownej enumeracji mimo reguły 2. Nadal brak pomiaru nowej konfiguracji, Union, par bulk i powrotu.
 - [x] P05C. [Analiza fabrycznej obsługi Apple](research/P05C-results.md), rozpoznane lingo 4, tor ICI i audio. [Diagnostyka ARM i CF](docs/P05C-diagnostic.md) zbudowana lokalnie. Wybrano warunkowo B.
-- [ ] Warunek przejścia po P05C. Uzyskać od OEM wersję i protokół ACP, dozwoloną usługę dla iAP2 i AirPlay, zasady współpracy z IPDSvc oraz dostęp do USB i źródła audio. Bez nich integracja i uruchomienie na VP2 pozostają zablokowane.
-- [ ] P05D. Udokumentować i przećwiczyć na izolowanym stanowisku odzyskiwanie, wyjście, zwolnienie portu i jednorazowy start z RAM. Dopiero po zgodzie właściciela i potwierdzeniu odzyskiwania sprawdzić na postoju HMI, kamerę, pamięć, opóźnienia i dekodowanie.
+- [ ] Warunek integracji CarPlay po P05C. Uzyskać od OEM wersję i protokół ACP, dozwoloną usługę dla iAP2 i AirPlay, zasady współpracy z IPDSvc oraz dostęp do USB i źródła audio. Bez nich sesja CarPlay na VP2 pozostaje zablokowana.
+- [x] P05D-A, laboratorium. [Porównanie AutoLaunch, wspólna diagnostyka i testy ARM926](research/P05D-A-results.md). Lokalny pakiet HOLD i [instrukcja](docs/P05D-A-owner.md).
+- [ ] P05D, stanowisko. Uzyskać od serwisu dozwolony start z pamięci ulotnej i niezależne odzyskiwanie. Na odpowiedniku 13.00.80.01 sprawdzić loader CE, odmowę i zawieszenie, EXIT, HMI, priorytet kamery, USB i brak trwałych zmian. Oddzielnie potwierdzić mapowanie pendrive’a, raport i zwolnienie portu.
+- [ ] P05D, samochód. Dopiero po zdjęciu HOLD i osobnej zgodzie właściciela wykonać na postoju jednorazowy start i natychmiastowe EXIT bez iPhone’a i zapisu. Sprawdzić powrót funkcji OEM. Dalsze pomiary pamięci, opóźnień i dekodowania w osobnych etapach.
 - [ ] P06. Zweryfikować przewodowy CarPlay z zablokowanym iPhone’em, Mapami lub Waze, dotykiem, komunikatami nawigacji, rozmowami i mikrofonem. Sprawdzić odłączenie kabla oraz powrót do OEM.
 
 ## Rezerwa wstrzymana

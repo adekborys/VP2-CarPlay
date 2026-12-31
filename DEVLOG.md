@@ -1,4 +1,7 @@
 # Dziennik prac
+## 2026-12-31 — P05D-A
+Porównano rekordy AutoLaunch z bieżącym Enhance. Zgodna DLL, inny host i detektor SWL. Ustalono warunek aktualizacji licznika i wpływ oczekiwania na obsługę nośnika. Połączono funkcje VP2Apple i VP2ServicesP05C w jednym natywnym oknie z EXIT, limitem 60 s i zapisem po potwierdzeniu. [Wyniki i prywatny pakiet HOLD](research/P05D-A-results.md). Brak autoryzowanej procedury startu i przywrócenia HMI.
+
 ## 2026-12-31 — P05C
 Zapisano wyniki właściciela z VP2 i blokadę Win32 50. [Prześledzono klasyczny iAP, HID, odczyt wersji i statusu ICI oraz tor audio](research/P05C-results.md). Rozszerzono podgląd CF i przygotowano natywny wariant ARM z ręcznym zapisem. Wybrano warunkowo B, z pierwszeństwem dla fabrycznego audio i autoryzowanej usługi Apple. Brak pozwolenia na start aplikacji w samochodzie. P05D nie rozpoczęto.
 

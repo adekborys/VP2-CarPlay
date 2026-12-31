@@ -1,4 +1,11 @@
 # Dziennik testów
+## 2026-12-31 — P05D-A
+
+- **Analiza statyczna.** Baza `5a46ab7`, VP2 13.00.80.01. Po poprawieniu ścieżki importu osadzonego Pythona porównano trzy moduły z Enhance oraz profile pamięci USB i NAND. [Polecenia, SHA i środowisko](research/P05D-A-results.md#wyniki-i-odtworzenie).
+- **Windows PASS.** VP2Apple odtworzony bajt w bajt. Oryginalny i ponownie zbudowany VP2ServicesP05C mają IL-only i 4 referencje CF 3.5. P02Host z danymi sztucznymi sprawdził 6 geometrii i 11 stron. VP2Diag.exe 16 896 B, PE 0x1c2 CE 6.0, 32 importy CoreDLL. ZIP HOLD sprawdzony z manifestem i SHA-256.
+- **ARM926 PASS 36/36.** Wykonano kod VP2Diag.exe z symulowanymi API CE. EXIT, utrata fokusu, dezaktywacja, zegar 60 s z zawinięciem, błędy okna i pamięci, UNKNOWN, zgoda i anulowanie, odmowa dla NAND, zmiana lub odłączenie woluminu i błędy zapisu. Sprawdzono zwroty i liczbę operacji, w tym brak ponowienia.
+- **Sprzęt BLOCKED.** Brak uruchomienia na CE i VP2 oraz zapisu na fizyczny nośnik. Bez pomiaru HMI, odzyskiwania i zwolnienia portu. Nie powtarzano WinUSB.
+
 ## 2026-12-31 — P05C i uzupełnienie P05A
 
 - **Sprzęt OEM, relacja właściciela.** Citroën Jumper 2017, Continental Uconnect VP2 z TomTom, **13.00.80.01**, iPhone 15 Pro Max USB-C, iOS **27.2.1**. Właściciel potwierdził rozpoznanie jako iPod przez oryginalny port USB, muzykę, okładkę, wykonawcę, tytuł, czas odtwarzania, zmianę utworów z kierownicy, sterowanie z radia i słyszalne komunikaty Google Maps. Analogiczne funkcje działają przez Bluetooth. Obserwacje nie identyfikują protokołu iAP, aktywnej konfiguracji VP2, CDC-NCM ani uwierzytelniania CarPlay.

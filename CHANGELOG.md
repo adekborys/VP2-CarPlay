@@ -1,5 +1,6 @@
 # Changelog
 ## Unreleased
+- P05D-A, 2026-12-31. [Compared AutoLaunch modules and prepared a private HOLD package](research/P05D-A-results.md). Combined passive diagnostics in a native CE window with a 60-second deadline and confirmed USB report export. Added ARM926 error and exit coverage and a [Polish owner guide](docs/P05D-A-owner.md). Vehicle use remains blocked.
 - P05C, 2026-12-31. Recorded stock USB iPod playback and the Windows open failure. [Traced classic iAP, HID, controller and audio paths](research/P05C-results.md). Added an offline call map, an extended CF view and a native ARM/Thumb diagnostic with manual report export. Vehicle launch remains blocked.
 - P05B, 2026-12-31. Built a [WinCE USB transport prototype](research/P05B-results.md) with descriptor discovery, EP0, bulk pipes, cancellation, reconnect and an NBT bridge. ARM926 emulation passed with synthetic USBD. Hardware attachment remains disabled.
 - P05A, 2026-12-30. Recorded the owner's detailed USB baseline and added an interactive, single-request Windows WinUSB probe based on NBT. [Owner procedure and limits](research/P05A-results.md). Compiled only, no live negotiation.
