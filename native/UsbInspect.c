@@ -1,19 +1,6 @@
 /* P04 lab only. Borrow USBD memory during USBDeviceAttach, copy no identifiers.
  * Minimal CE32 views of the independently checked fields. No SDK headers. */
-#include <stddef.h>
-typedef unsigned char Byte;
-typedef unsigned Word;
-typedef struct { Word size; Byte descriptor[18], pad[2]; const void *configs, *active; } Device;
-typedef struct { Word size; Byte descriptor[9], pad[3]; Word extra; const void *eps, *tail; } Interface;
-typedef struct {
-    Word size, unused[12];
-    const Device *(*info)(void *);
-    Word rest[29];
-} Functions;
-_Static_assert(sizeof(Word)==4 && sizeof(void *)==4 && _Alignof(Device)==4, "CE32");
-_Static_assert(sizeof(Functions)==172 && offsetof(Functions,info)==52, "USB_FUNCS");
-_Static_assert(sizeof(Device)==32 && offsetof(Device,active)==28, "USB_DEVICE");
-_Static_assert(sizeof(Interface)==28 && offsetof(Interface,descriptor)==4, "USB_INTERFACE");
+#include "UsbCe.h"
 
 /* Result is for a synthetic harness only. The outer ARM callback always declines. */
 Word inspect(void *handle, const Functions *usb, const Interface *iface) {

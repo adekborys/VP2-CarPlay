@@ -24,7 +24,8 @@ Celem jest przewodowy CarPlay przez fabryczne USB VP2 z 13.00.80.01, bez dodatko
 ## P05 · fabryczne USB na 13.00.80.01
 
 - [x] P05A. [Ocena Windows i narzędzie właściciela](research/P05A-results.md). Historyczny WinUSB na MI_01. Aktywna próba wyłącznie decyzją właściciela, wynik nieznany.
-- [ ] P05B. Ocenić wynik właściciela, nowe konfiguracje, Union, pary bulk i powrót do stanu bazowego. Przy blokadzie Windows ocenić izolowany Linux Live. Dla VP2 potwierdzić z OEM dostęp do EP0, właścicieli interfejsów i wybór po ponownej enumeracji mimo reguły 2.
+- [x] P05B, [prototyp laboratoryjny](research/P05B-results.md). Skompilować transport WinCE ARM, sprawdzić EP0, bulk, CDC-NCM, odłączenie i ponowną enumerację oraz wymianę ramek z NBT w ARM926.
+- [ ] P05B, sprzęt. Ocenić wynik właściciela, nowe konfiguracje, Union, pary bulk i powrót do stanu bazowego. Przy blokadzie Windows ocenić izolowany Linux Live. Dla VP2 potwierdzić z OEM dostęp do EP0, właścicieli interfejsów i wybór po ponownej enumeracji mimo reguły 2.
 - [ ] P05C. Potwierdzić u OEM wersję i dozwolone funkcje fabrycznego układu Apple, współdzielenie z IPDSvc i uprawnienia dla iAP2 i AirPlay. Udokumentować decyzję o możliwości integracji bez ingerencji w usługi.
 - [ ] P05D. Udokumentować i przećwiczyć na izolowanym stanowisku odzyskiwanie, wyjście, zwolnienie portu i jednorazowy start z RAM. Dopiero po zgodzie właściciela i potwierdzeniu odzyskiwania sprawdzić na postoju HMI, kamerę, pamięć, opóźnienia i dekodowanie.
 - [ ] P06. Zweryfikować przewodowy CarPlay z zablokowanym iPhone’em, Mapami lub Waze, dotykiem, komunikatami nawigacji, rozmowami i mikrofonem. Sprawdzić odłączenie kabla oraz powrót do OEM.

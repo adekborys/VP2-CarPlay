@@ -1,5 +1,6 @@
 # Changelog
 ## Unreleased
+- P05B, 2026-12-31. Built a [WinCE USB transport prototype](research/P05B-results.md) with descriptor discovery, EP0, bulk pipes, cancellation, reconnect and an NBT bridge. ARM926 emulation passed with synthetic USBD. Hardware attachment remains disabled.
 - P05A, 2026-12-30. Recorded the owner's detailed USB baseline and added an interactive, single-request Windows WinUSB probe based on NBT. [Owner procedure and limits](research/P05A-results.md). Compiled only, no live negotiation.
 - P04, 2026-12-30. Recorded the owner's iPhone and Bluetooth observations, expanded the Windows descriptor reader and simulated USB mode 4. Built and emulated a non-claiming USB callback DLL. Joined the host transport checks with TCP video, HID, PCM and reconnect fixtures. [Results and remaining hardware gates](research/P04-results.md).
 - P03B, 2026-12-30. Traced factory selection of configuration value 2, checked USBD slots and PE imports, added offline TLS and IPv6 TCP transport checks, enabled assertions in Zig builds and packaged separate PC and passive diagnostics privately. [Results](research/P03B-results.md).

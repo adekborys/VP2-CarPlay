@@ -1,4 +1,7 @@
 # Dziennik prac
+## 2026-12-31 — P05B
+Rozbudowano [UsbInspect](research/P05B-results.md) o obsługę EP0 i bulk, analizę konfiguracji, wybór alt NCM, anulowanie i ponowny skan. Połączono z kodem NBT w emulatorze ARM926. USBDeviceAttach nadal odmawia przejęcia. Bez instalacji, zmian OEM i aktywnej próby P05A.
+
 ## 2026-12-30 — P05A
 Uzupełniono [pomiary właściciela](docs/P04-USB.md). Powiązanie WinUSB na MI_01 umożliwia warunkową próbę. Przygotowano [instrukcję i narzędzie Windows](research/P05A-results.md) z jednorazowym żądaniem NBT i ponownym odczytem na tym samym porcie. Bez uruchamiania próby.
 

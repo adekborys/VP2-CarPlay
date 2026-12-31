@@ -29,5 +29,15 @@ inspect_address: .word inspect_thumb+1
 observation_address: .word observation
 inspect_thumb:
     .incbin "inspect.bin"
+.ifdef P05B
+    .balign 4
+    .global VP2Transport
+VP2Transport:
+    ldr ip, transport_address
+    bx ip
+transport_address: .word transport_thumb+1
+transport_thumb:
+    .incbin "transport.bin"
+.endif
 .data
 observation: .word 0

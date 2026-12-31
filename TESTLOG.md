@@ -1,4 +1,10 @@
 # Dziennik testów
+## 2026-12-31 — P05B
+
+- PASS. `.\local\py\python.exe -B tools/p05b.py` z zestawem P04. PE32 0x1c2 CE 6.0, 9 838 B. Dwie kompilacje z identycznym SHA-256. [Wyniki i polecenie](research/P05B-results.md#kompilacja-i-wyniki).
+- PASS w Unicorn ARM926 pod dwiema bazami. ABI, relokacje, ARM/Thumb, deskryptory P05A, EP0, pipe, bulk, NCM alt 3, ramki NBT mux i NTB16, błędy, timeouty, anulowanie, odłączenie, ponowna enumeracja i granice pamięci. Poprawiono wadliwą próbkę długości w symulatorze i powtórzono zestaw.
+- NOT TESTED ON HARDWARE. USBD i zgody na interfejsy symulowane. Bez połączenia z telefonem i VP2 oraz bez regresji spoza USB.
+
 ## 2026-12-30 — P05A
 
 - Pomiar właściciela przed negocjacją, Windows PC. iPhone 15 Pro Max, iOS 27.2.1. [Cztery konfiguracje, aktywna 4, brak CDC-NCM, zero błędów diagnostyki](docs/P04-USB.md).

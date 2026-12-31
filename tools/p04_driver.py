@@ -16,7 +16,7 @@ from unicorn.arm_const import (UC_CPU_ARM_926, UC_ARM_REG_R0, UC_ARM_REG_R1, UC_
     UC_ARM_REG_R4, UC_ARM_REG_SP, UC_ARM_REG_LR, UC_ARM_REG_PC, UC_ARM_REG_CPSR)
 
 
-def build():
+def build(out=out, transport_test=None):
     def run(*cmd):
         subprocess.run(cmd, cwd=out, check=True)
     run(tool("gcc"), "-mthumb", "-march=armv4t", "-mthumb-interwork", "-Os", "-ffreestanding",
@@ -27,8 +27,12 @@ def build():
     check("R_ARM_" not in readelf("-r") and any(line.split()[1]=="00000001"
           for line in readelf("-Ws").splitlines() if line.endswith(" inspect")), "Thumb leaf at zero")
     run(tool("objcopy"), "-O", "binary", "-j", ".text", "inspect.o", "inspect.bin")
-    run(BIN/"arm-wince-as.exe", "-mthumb-interwork", "-o", "attach.o", ROOT/"native/UsbAttach.s")
-    (out/"attach.def").write_text("EXPORTS\nUSBDeviceAttach\nVP2LastObservation\n", "ascii")
+    extra = ["--defsym", "P05B=1"] if transport_test else []
+    names = ["USBDeviceAttach", "VP2LastObservation"]
+    if transport_test:
+        names.append("VP2Transport")
+    run(BIN/"arm-wince-as.exe", "-mthumb-interwork", *extra, "-o", "attach.o", ROOT/"native/UsbAttach.s")
+    (out/"attach.def").write_text("EXPORTS\n"+"\n".join(names)+"\n", "ascii")
     run(BIN/"arm-wince-ld.exe", "--dll", "--subsystem", "9:6.0", "-e", "DllMain",
         "-o", "UsbInspect.dll", "attach.o", "attach.def")
     dll = out/"UsbInspect.dll"
@@ -38,29 +42,37 @@ def build():
     # GNU WinCE ld emits ARM even for this mixed object. Select the ARM/Thumb COFF target.
     struct.pack_into("<H", b, h+4, 0x1c2)
     struct.pack_into("<I", b, h+88, 0)  # clear stale optional checksum
-    audit(bytes(b), {}, {"USBDeviceAttach", "VP2LastObservation"})
+    if transport_test:
+        struct.pack_into("<I", b, h+8, 0)  # deterministic COFF and export timestamps
+    audit(bytes(b), {}, set(names))
     image = bytearray(p01.uint(b,h+80))
+    exp = p01.uint(b,h+120)
     for i in range(p01.word(b,h+6)):
         offset = h+24+p01.word(b,h+20)+40*i
         pos, size, start = struct.unpack_from("<III", b, offset+12)
+        if transport_test and pos<=exp<pos+size:
+            struct.pack_into("<I", b, start+exp-pos+4, 0)
         image[pos:pos+size] = b[start:start+size]
-    exp = p01.uint(b,h+120)
     exports = p01.pe(bytes(b))["exports"]
     functions = {name:p01.uint(image,p01.uint(image,exp+28)+4*(i-p01.uint(image,exp+16)))
                  for i,name in exports.items()}
     functions["entry"] = p01.uint(b,h+40)
     reloc, size = struct.unpack_from("<II", b, h+160)
-    page, block, a, c = struct.unpack_from("<IIHH", image, reloc)
-    check(block==size==12 and a>>12==c>>12==3 and a!=c, "two HIGHLOW fixups")
+    page, block = struct.unpack_from("<II", image, reloc)
+    fixes = [x for x, in struct.iter_unpack("<H", image[reloc+8:reloc+size]) if x]
+    check(block==size and len(fixes)==len(set(fixes))==len(names) and
+          all(x>>12==3 for x in fixes), "HIGHLOW fixups")
     base = p01.uint(b,h+52)
     for address in (base, 0x31000000):
         loaded = image.copy()
-        for fix in (a,c):
+        for fix in fixes:
             pos = page+(fix&4095)
             struct.pack_into("<I", loaded, pos, p01.uint(image,pos)+address-base)
         emulate(address, bytes(loaded), functions)
+        if transport_test:
+            transport_test(address, bytes(loaded), functions["VP2Transport"])
     dll.write_bytes(b)
-    print("PASS UsbInspect.dll", len(b), "bytes, mapped",len(image),"two HIGHLOW, zero imports")
+    print("PASS UsbInspect.dll", len(b), "bytes, mapped",len(image),len(fixes),"HIGHLOW, zero imports")
 
 
 def emulate(base, image, functions):
