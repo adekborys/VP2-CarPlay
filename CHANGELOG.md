@@ -1,5 +1,6 @@
 # Changelog
 ## Unreleased
+- P05D-B, 2026-12-31. Added a window-only VP2Diag build and private HOLD archive derived from P05D-A. Documented [bench requirements and recovery](docs/VP2-recovery.md) and [launcher, update detector and watchdog evidence](research/P05D-B-results.md). No runtime tests or device approval.
 - P05D-A, 2026-12-31. [Compared AutoLaunch modules and prepared a private HOLD package](research/P05D-A-results.md). Combined passive diagnostics in a native CE window with a 60-second deadline and confirmed USB report export. Added ARM926 error and exit coverage and a [Polish owner guide](docs/P05D-A-owner.md). Vehicle use remains blocked.
 - P05C, 2026-12-31. Recorded stock USB iPod playback and the Windows open failure. [Traced classic iAP, HID, controller and audio paths](research/P05C-results.md). Added an offline call map, an extended CF view and a native ARM/Thumb diagnostic with manual report export. Vehicle launch remains blocked.
 - P05B, 2026-12-31. Built a [WinCE USB transport prototype](research/P05B-results.md) with descriptor discovery, EP0, bulk pipes, cancellation, reconnect and an NBT bridge. ARM926 emulation passed with synthetic USBD. Hardware attachment remains disabled.

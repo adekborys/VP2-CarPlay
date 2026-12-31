@@ -1,4 +1,10 @@
 # Dziennik testów
+## 2026-12-31 — P05D-B
+
+- **Analiza statyczna i kompilacja.** Baza `ccc5d7d`, Windows x64, cel VP2 13.00.80.01. Odczytano importy i wybrane gałęzie trzech modułów, identyfikatory powiadomień oraz wpis restartu SWL. Zbudowano profil VP2_FIRST_RUN. PE32 0x1c2 CE 6.0, 7 168 B, 18 importów CoreDLL. Odczytano listę pięciu plików ZIP i manifest z obiema zgodami wyłączonymi. [Polecenia i sumy](research/P05D-B-results.md#odtworzenie-bez-testów).
+- **Testy hosta, regresje i ARM926 — niewykonane.** Nie uruchamiano programów wynikowych. 36/36 dotyczy P05D-A. Brak nowych logów wykonania.
+- **CE, stół i samochód — HOLD.** Oczekiwane są pojedyncze okno, EXIT, koniec procesu i powrót menu. Brak pomiaru, potwierdzonego startu i odzyskania. Nie podłączano sprzętu.
+
 ## 2026-12-31 — P05D-A
 
 - **Analiza statyczna.** Baza `5a46ab7`, VP2 13.00.80.01. Po poprawieniu ścieżki importu osadzonego Pythona porównano trzy moduły z Enhance oraz profile pamięci USB i NAND. [Polecenia, SHA i środowisko](research/P05D-A-results.md#wyniki-i-odtworzenie).

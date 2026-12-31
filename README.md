@@ -6,7 +6,7 @@ An independent investigation into running Apple CarPlay on the Continental Uconn
 
 **[P05C · Factory Apple integration](research/P05C-results.md).** The owner confirmed stock USB iPod operation. The firmware implements classic iAP commands over HID. Live iAP2 and authorized CarPlay remain unverified. The preferred path combines an OEM-authorized Apple service and audio routing with [P05B's laboratory USB transport](research/P05B-results.md) and the existing NBT work. It requires explicit OEM support for both authentication and USB ownership.
 
-**[P05D-A · HOLD](research/P05D-A-results.md). Do not insert project media into the radio.** The combined native diagnostic passed 36 ARM926 runs with simulated CE services. The launcher DLL matches Enhance's reference, but the host differs. An approved one-time launch, safe ejection and independent factory UI recovery still need verification. The private package contains no installer or AutoLaunch entry. [Instrukcja dla właściciela](docs/P05D-A-owner.md).
+**[P05D-B · HOLD](research/P05D-B-results.md) for bench and vehicle. Do not insert project media into the radio.** The private VP2Diag first-run build only displays a window and accepts EXIT. It has no snapshot, report, USB client, installer or AutoLaunch entry. It has not been run. The 36 ARM926 runs apply only to [P05D-A](research/P05D-A-results.md). A matching spare unit, verified bench wiring and factory authorization, independent recovery and an approved one-time RAM launch without USB are still outstanding. [Instrukcja dla właściciela i warsztatu](docs/VP2-recovery.md).
 
 The [Windows attempt](research/P05A-results.md) stopped with error 50 before MODE4. Do not repeat it. Linux Live is deferred.
 

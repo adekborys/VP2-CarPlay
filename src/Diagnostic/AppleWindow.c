@@ -3,6 +3,14 @@
 #include "wince.h"
 
 HMODULE GetModuleHandleW(LPCWSTR);
+static int width, height, done, destroyed, error;
+static u32 start;
+static RECT exit_box;
+
+#ifdef VP2_FIRST_RUN
+static const WCHAR title[] = L"VP2Diag P05D-B HOLD";
+int first_run_prompt(HANDLE dc, RECT *area);
+#else
 const char *snapshot(int, int);
 int save_snapshot(void);
 
@@ -11,11 +19,11 @@ static const LPCWSTR titles[] = {
     L"1/7 System", L"2/7 Services", L"3/7 Apple", L"4/7 USB",
     L"5/7 Audio", L"6/7 Video / CF", L"7/7 Status"
 };
-static int width, height, done, destroyed, attempted, confirm, saved, painted, error;
-static u32 start;
+static int attempted, confirm, saved, painted;
 static unsigned page;
 static const char *lines;
-static RECT exit_box, next_box, prev_box, save_box;
+static RECT next_box, prev_box, save_box;
+#endif
 
 int diagnostic_active(void) {
     return !done && GetTickCount()-start < 60000u;
@@ -37,6 +45,7 @@ static void box(HANDLE dc, RECT area, u32 color, LPCWSTR label) {
         error = done = 1;
 }
 
+#ifndef VP2_FIRST_RUN
 static const char *line(const char *p, WCHAR *text) {
     unsigned n = 0;
     while (*p && *p != '\n') {
@@ -46,15 +55,22 @@ static const char *line(const char *p, WCHAR *text) {
     text[n] = 0;
     return *p ? p+1 : p;
 }
+#endif
 
 static void paint(HANDLE dc) {
-    WCHAR text[64];
-    const char *p = lines;
     RECT all = {0, 0, width, height};
     RECT heading = {0, 0, exit_box.left, exit_box.bottom};
     SetTextColor(dc, RGB(255,255,255));
     SetBkMode(dc, TRANSPARENT);
     box(dc, all, RGB(12,24,38), NULL);
+#ifdef VP2_FIRST_RUN
+    box(dc, heading, RGB(12,24,38), title);
+    box(dc, exit_box, RGB(184,42,48), L"EXIT");
+    all.top = exit_box.bottom;
+    if (!done && !first_run_prompt(dc, &all)) error = done = 1;
+#else
+    WCHAR text[64];
+    const char *p = lines;
     box(dc, heading, RGB(12,24,38), confirm ? L"Zapisac na USB?" : titles[page]);
     box(dc, exit_box, RGB(184,42,48), L"EXIT");
     box(dc, next_box, RGB(26,46,64), confirm ? L"TAK" : L"Dalej");
@@ -69,6 +85,7 @@ static void paint(HANDLE dc) {
         box(dc, row, i%2 ? RGB(12,24,38) : RGB(26,46,64), text);
     }
     painted = !done;
+#endif
 }
 
 static i32 procedure(HWND h, u32 msg, u32 key, i32 value) {
@@ -93,6 +110,7 @@ static i32 procedure(HWND h, u32 msg, u32 key, i32 value) {
         int x = (i16)value, y = (i16)((u32)value >> 16);
         if (x < 0 || x >= width || y < 0 || y >= height) return 0;
         if (x >= exit_box.left && y < exit_box.bottom) { done = 1; return 0; }
+#ifndef VP2_FIRST_RUN
         if (!painted || !diagnostic_active()) return 0;
         painted = 0;
         if (confirm) {
@@ -112,6 +130,7 @@ static i32 procedure(HWND h, u32 msg, u32 key, i32 value) {
             }
         }
         if (!InvalidateRect(h, NULL, FALSE)) error = done = 1;
+#endif
         return 0;
     }
     return DefWindowProcW(h, msg, key, value);
@@ -123,16 +142,22 @@ int entry(void) {
     height = GetSystemMetrics(SM_CYSCREEN);
     if (width < 320 || height < 200 || width > 8192 || height > 8192) return 1;
     exit_box = (RECT){width*3/4, 0, width, height/5};
+#ifndef VP2_FIRST_RUN
     next_box = (RECT){0, height*4/5, width/3, height};
     prev_box = (RECT){width/3, next_box.top, width*2/3, height};
     save_box = (RECT){prev_box.right, next_box.top, width, height};
+#endif
     WNDCLASSW wc = {0};
     wc.lpfnWndProc = procedure;
     wc.hInstance = GetModuleHandleW(NULL);
     wc.lpszClassName = title;
     if (!wc.hInstance || !RegisterClassW(&wc)) return 2;
+#ifdef VP2_FIRST_RUN
+    if (!diagnostic_active()) return 5;
+#else
     lines = snapshot(width, height);
     if (!lines || !diagnostic_active()) return 5;
+#endif
     HWND window = CreateWindowExW(0, title, title, WS_POPUP | WS_VISIBLE,
                                   0, 0, width, height, NULL, NULL, wc.hInstance, NULL);
     if (!window) return 3;
@@ -144,5 +169,9 @@ int entry(void) {
     }
     if (!destroyed && !DestroyWindow(window)) return 6;
     if (error) return 7;
+#ifdef VP2_FIRST_RUN
+    return 0;
+#else
     return attempted && !saved ? 4 : 0;
+#endif
 }

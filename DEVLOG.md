@@ -1,4 +1,7 @@
 # Dziennik prac
+## 2026-12-31 — P05D-B
+Zestawiono dokumentację Citroëna, FCA, warsztatów i relacje użytkowników. [Analiza 13.00.80.01](research/P05D-B-results.md) wskazuje wspólną klasę powiadomień AutoLauncher i SWL oraz funkcje watchdoga bez dowodu nadzoru nad VP2Diag. Pełny profil pobierał dane przed utworzeniem okna. Dodano wariant kompilacji bez tej ścieżki i przygotowano prywatny pakiet HOLD na podstawie P05D-A. [Plan dla właściciela i warsztatu](docs/VP2-recovery.md).
+
 ## 2026-12-31 — P05D-A
 Porównano rekordy AutoLaunch z bieżącym Enhance. Zgodna DLL, inny host i detektor SWL. Ustalono warunek aktualizacji licznika i wpływ oczekiwania na obsługę nośnika. Połączono funkcje VP2Apple i VP2ServicesP05C w jednym natywnym oknie z EXIT, limitem 60 s i zapisem po potwierdzeniu. [Wyniki i prywatny pakiet HOLD](research/P05D-A-results.md). Brak autoryzowanej procedury startu i przywrócenia HMI.
 
